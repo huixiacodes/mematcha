@@ -26,8 +26,8 @@ export default function Experience() {
     <section id="experience" className="mx-auto max-w-4xl px-6 py-28 md:py-40">
       <Reveal>
         <SectionLabel index="03">Experience & education</SectionLabel>
-        <h2 className="reveal mb-16 text-4xl font-semibold tracking-tight md:text-6xl">
-          My <span className="font-serif font-normal italic text-gradient">journey</span> so far
+        <h2 className="reveal mb-16 font-serif text-5xl md:text-7xl">
+          My <span className="italic text-gradient">journey</span> so far
         </h2>
 
         <ol ref={list} className="relative space-y-10 pl-10">
@@ -36,11 +36,11 @@ export default function Experience() {
           {timeline.map((t) => (
             <li key={t.title} className="reveal relative">
               <span
-                className={`absolute -left-10 top-6 flex h-6 w-6 items-center justify-center rounded-full text-xs text-ink/70 ring-4 ring-bg ${
+                className={`absolute -left-10 top-6 flex h-6 w-6 items-center justify-center rounded-full text-[10px] text-white ring-4 ring-bg ${
                   t.kind === "education" ? "bg-baby-blue" : "bg-blush"
                 }`}
               >
-                ♪
+                ✦
               </span>
               <div className="glass rounded-3xl p-6 transition hover:-translate-y-1">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -50,7 +50,6 @@ export default function Experience() {
                   </span>
                 </div>
                 <p className="mt-1 font-serif text-lg italic text-muted">
-                  {t.kind === "education" ? "🎓 " : "💼 "}
                   {t.place}
                 </p>
                 <p className="mt-3 text-ink/70">{t.description}</p>

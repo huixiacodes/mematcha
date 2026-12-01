@@ -1,6 +1,6 @@
 # mematcha — Evelyn Hui's portfolio
 
-A dreamy, pastel portfolio built with **Next.js 16**, **Tailwind CSS 4**, **React Three Fiber**, **ShaderGradient**, **GSAP** and **Lenis**.
+A quiet, painterly portfolio: a dusk meadow that turns to night as you scroll. Built with **Next.js 16**, **Tailwind CSS 4**, **GSAP** and **Lenis**.
 
 ## Run it
 
@@ -37,13 +37,15 @@ Without it, the form falls back to opening the visitor's email app.
 
 ## What's inside
 
-- **Hero**: moving pastel ShaderGradient, glowing fawn logo, twinkling sparkles, floating matcha / tennis / croissant / violin stickers with mouse parallax, and an interactive 3D blob (React Three Fiber)
+- **Hero**: a layered, hand-drawn dusk landscape (powder sky, moon, alpenglow mountains, mist, a lone tree with star-lights, and a deer in a meadow of white flowers), with scroll and mouse parallax, drifting light motes and paper grain
+- **Dusk to night**: the page darkens as you scroll, ending in a starry night for the contact section
 - **Liquid-glass** nav and cards (frosted glass plus SVG refraction in Chromium)
 - **Lenis** smooth scroll and **GSAP** ScrollTrigger reveals
-- **Projects as a vinyl record crate**: horizontal pinned scroll, records slide out on hover, liner-notes modal on click
+- **Projects as a vinyl record crate**: each cover is a tiny landscape painting, records slide out on hover, and click opens the liner notes
 - Floating **now-playing mini player**
-- Custom pastel cursor with contextual labels
 - Respects `prefers-reduced-motion`
+
+The landscape pieces (tree, deer, flowers, mountains) live in `src/components/Scene.tsx`.
 
 ## Deploy
 

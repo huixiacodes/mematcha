@@ -9,7 +9,6 @@ import Projects from "@/components/Projects";
 import Experience from "@/components/Experience";
 import MiniPlayer from "@/components/MiniPlayer";
 import Contact from "@/components/Contact";
-import Footer from "@/components/Footer";
 
 export default function Home() {
   return (
@@ -27,7 +26,6 @@ export default function Home() {
         <Experience />
         <Contact />
       </main>
-      <Footer />
     </>
   );
 }

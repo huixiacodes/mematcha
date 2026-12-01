@@ -8,7 +8,8 @@ export const profile = {
   firstName: "Evelyn",
   lastName: "Hui",
   title: "Software Engineering Student",
-  tagline: "I design and build soft, playful, thoughtful things for the web.",
+  motto: "keep your spirit free",
+  tagline: "I design and build quiet, thoughtful things for the web.",
   location: "Melbourne, Australia",
   email: "hello@example.com", // TODO: your public email
   avatar: "/avatar.svg", // TODO: replace with your avatar image in /public
@@ -22,18 +23,17 @@ export const profile = {
 
 export const about = {
   heading: "A little about me",
-  bio: "I'm a software engineering student who loves the space where code meets design. I care about interfaces that feel calm, delightful and a tiny bit magical — the kind you want to keep touching. Away from the keyboard you'll find me playing violin covers of Laufey and Olivia Rodrigo, chasing tennis balls, or hunting down the perfect croissant with an iced matcha in hand.",
+  bio: "I'm a software engineering student drawn to the quiet space where code meets design. I like interfaces that feel calm and a little bit magical — like a meadow at dusk. Away from the screen I play violin, rally on the tennis court, and sit with a matcha and a good pastry.",
   facts: [
-    { emoji: "🎓", label: "Currently", value: "Studying @ Monash" },
-    { emoji: "🎻", label: "Plays", value: "Violin — pop covers" },
-    { emoji: "🎾", label: "Weekends", value: "Tennis rallies" },
-    { emoji: "🍵", label: "Fuelled by", value: "Matcha & pastries 🥐" },
+    { label: "Currently", value: "Studying @ Monash" },
+    { label: "Focus", value: "Frontend & creative dev" },
+    { label: "Off-screen", value: "Violin & tennis" },
   ],
 };
 
 export const skills: string[][] = [
-  ["TypeScript", "🍵 Matcha", "React", "Next.js", "🎻 Violin", "Tailwind CSS", "Three.js", "🥐 Pastry", "GSAP", "Figma"],
-  ["Python", "🎾 Tennis", "Java", "SQL", "🎧 Laufey on repeat", "Git", "Node.js", "🦋 Pastel everything", "Firebase", "UI / UX Design"],
+  ["TypeScript", "React", "Next.js", "Tailwind CSS", "Three.js", "GSAP", "Figma", "Node.js"],
+  ["Python", "Java", "SQL", "Git", "Framer", "Firebase", "C", "UI / UX Design"],
 ];
 
 export type Project = {
@@ -43,9 +43,8 @@ export type Project = {
   tags: string[];
   href?: string;
   repo?: string;
-  // three pastel colours for the album-cover art
+  // album-cover landscape: [sky, horizon glow, hills]
   colors: [string, string, string];
-  emoji: string;
   // the "tracklist" shown in the liner notes — key features / highlights
   features: string[];
   // optional screenshot for the cover, e.g. "/projects/one.png"
@@ -61,8 +60,7 @@ export const projects: Project[] = [
     tags: ["Next.js", "TypeScript", "Supabase"],
     href: "#",
     repo: "#",
-    colors: ["#a9d6ff", "#cdb4ff", "#ffc6dd"],
-    emoji: "🦋",
+    colors: ["#9fbbd8", "#f3dfc6", "#a3b48f"],
     features: ["Realtime sync between devices", "Auth + row-level security", "Lighthouse score 98"],
   },
   {
@@ -73,8 +71,7 @@ export const projects: Project[] = [
     tags: ["React", "Three.js", "GSAP"],
     href: "#",
     repo: "#",
-    colors: ["#cdb4ff", "#ffc6dd", "#ffe7c7"],
-    emoji: "🎻",
+    colors: ["#b9b0d8", "#f5c8c4", "#8f9fc2"],
     features: ["Custom GLSL shaders", "Scroll-driven 3D camera", "60fps on mobile"],
   },
   {
@@ -85,8 +82,7 @@ export const projects: Project[] = [
     tags: ["Python", "FastAPI", "ML"],
     href: "#",
     repo: "#",
-    colors: ["#ffc6dd", "#c9f0de", "#a9d6ff"],
-    emoji: "🍵",
+    colors: ["#efc3c6", "#f8e7d3", "#b4c0d8"],
     features: ["Trained a small classifier", "REST API with FastAPI", "Built in 36 hours"],
   },
   {
@@ -97,8 +93,7 @@ export const projects: Project[] = [
     tags: ["Figma", "UI / UX", "Prototyping"],
     href: "#",
     repo: "#",
-    colors: ["#ffe7c7", "#ffc6dd", "#cdb4ff"],
-    emoji: "🥐",
+    colors: ["#7f95bd", "#dcc8e2", "#66789f"],
     features: ["User interviews with 8 students", "Design system in Figma", "Clickable prototype"],
   },
 ];

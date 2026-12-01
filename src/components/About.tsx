@@ -27,7 +27,7 @@ export default function About() {
     <section id="about" className="relative mx-auto max-w-6xl px-6 py-28 md:py-40">
       <Reveal className="grid items-center gap-14 md:grid-cols-[0.8fr_1.2fr]">
         <div className="reveal relative mx-auto w-full max-w-sm">
-          <div className="absolute -inset-6 -z-10 rounded-[3rem] bg-gradient-to-br from-baby-blue via-lilac to-blush opacity-60 blur-3xl" />
+          <div className="absolute -inset-6 -z-10 rounded-[3rem] bg-gradient-to-br from-baby-blue via-cream to-blush opacity-70 blur-3xl" />
           <div className="glass rounded-[2.5rem] p-3" data-cursor="hi!">
             <img
               src={profile.avatar}
@@ -39,18 +39,18 @@ export default function About() {
                 <p className="font-medium">{profile.name}</p>
                 <p className="text-sm text-muted">{profile.location}</p>
               </div>
-              <span className="text-xl tracking-widest">🎻🎾🍵</span>
+              <span className="font-serif text-sm italic text-muted">{profile.motto}</span>
             </div>
           </div>
         </div>
 
         <div>
           <SectionLabel index="01">About</SectionLabel>
-          <h2 className="reveal mb-8 text-4xl font-semibold tracking-tight md:text-5xl">
+          <h2 className="reveal mb-8 font-serif text-5xl md:text-6xl">
             {about.heading.split(" ").slice(0, -1).join(" ")}{" "}
-            <span className="font-serif font-normal italic text-gradient">{about.heading.split(" ").at(-1)}</span>
+            <span className="italic text-gradient">{about.heading.split(" ").at(-1)}</span>
           </h2>
-          <p ref={bioRef} className="text-xl leading-relaxed md:text-2xl">
+          <p ref={bioRef} className="text-xl leading-relaxed text-ink/90 md:text-2xl">
             {about.bio.split(" ").map((w, i) => (
               <span key={i} className="bio-word">
                 {w}{" "}
@@ -58,12 +58,9 @@ export default function About() {
             ))}
           </p>
 
-          <dl className="reveal mt-10 grid grid-cols-2 gap-3 lg:grid-cols-4">
+          <dl className="reveal mt-10 grid gap-3 sm:grid-cols-3">
             {about.facts.map((f) => (
-              <div key={f.label} className="glass group rounded-2xl px-5 py-4 transition hover:-translate-y-1">
-                <span className="mb-2 inline-block text-2xl transition duration-500 group-hover:-rotate-12 group-hover:scale-125">
-                  {f.emoji}
-                </span>
+              <div key={f.label} className="glass rounded-2xl px-5 py-4 transition hover:-translate-y-1">
                 <dt className="text-xs uppercase tracking-widest text-muted">{f.label}</dt>
                 <dd className="mt-1 font-medium">{f.value}</dd>
               </div>

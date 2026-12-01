@@ -60,8 +60,9 @@ export default function Cursor() {
       <div
         ref={ring}
         aria-hidden
-        className="pointer-events-none fixed left-0 top-0 z-[100] h-9 w-9 rounded-full opacity-0 mix-blend-multiply
-          bg-[radial-gradient(circle_at_30%_30%,#cde9ff,#d9c8ff_50%,#ffd0e2)] blur-[1px]
+        className="pointer-events-none fixed left-0 top-0 z-[100] h-9 w-9 rounded-full opacity-0 border border-white/80
+          bg-[radial-gradient(circle,rgba(255,252,240,0.55),rgba(169,196,223,0.35))] backdrop-blur-[2px]
+          shadow-[0_0_18px_rgba(255,250,235,0.7)]
           after:absolute after:inset-0 after:flex after:items-center after:justify-center after:text-[6px]
           after:font-semibold after:uppercase after:tracking-wider after:text-ink after:content-[attr(data-label)]"
       />

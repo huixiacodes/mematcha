@@ -34,7 +34,7 @@ export default function MiniPlayer() {
     <aside className="fixed bottom-5 left-5 z-40 sm:w-[320px]">
       {open && (
         <div className="glass mb-3 w-[min(320px,calc(100vw-2.5rem))] rounded-3xl p-3">
-          <p className="px-2 pt-1 pb-2 text-xs uppercase tracking-[0.2em] text-muted">🎧 On repeat</p>
+          <p className="px-2 pt-1 pb-2 text-xs uppercase tracking-[0.2em] text-muted">On repeat</p>
           {embed ? (
             <iframe
               title="My Spotify playlist"
@@ -76,7 +76,7 @@ export default function MiniPlayer() {
           data-cursor={playing ? "pause" : "play"}
           className={`vinyl relative h-11 w-11 shrink-0 rounded-full ${playing ? "" : "[animation-play-state:paused]"}`}
         >
-          <span className="absolute inset-[32%] rounded-full bg-gradient-to-br from-blush to-lilac" />
+          <span className="absolute inset-[32%] rounded-full bg-gradient-to-br from-blush to-cream" />
           <span className="absolute inset-[45%] rounded-full bg-bg" />
         </button>
         <button onClick={() => setOpen((o) => !o)} aria-expanded={open} className="hidden min-w-0 flex-1 text-left sm:block" data-cursor="songs">
@@ -95,7 +95,7 @@ export default function MiniPlayer() {
           aria-label="Next song"
           className="hidden rounded-full px-1 text-lg text-ink/70 hover:text-accent sm:block"
         >
-          ⏭
+          ›
         </button>
       </div>
     </aside>
