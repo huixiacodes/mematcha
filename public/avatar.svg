@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#bfe3ff"/>
+      <stop offset=".5" stop-color="#dcc9ff"/>
+      <stop offset="1" stop-color="#ffd3e5"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" rx="200" fill="url(#bg)"/>
+  <!-- hair back -->
+  <path d="M110 200 C100 110 160 70 205 72 C260 74 305 120 292 210 C300 270 290 320 280 340 L120 340 C108 300 104 250 110 200Z" fill="#3b2b4a"/>
+  <!-- neck & body -->
+  <rect x="180" y="250" width="40" height="50" rx="16" fill="#f6d4c4"/>
+  <path d="M100 400 C110 320 150 292 200 292 C250 292 290 320 300 400Z" fill="#fbfbfe"/>
+  <path d="M168 296 Q200 330 232 296" fill="none" stroke="#cdb4ff" stroke-width="8" stroke-linecap="round"/>
+  <!-- face -->
+  <ellipse cx="200" cy="190" rx="68" ry="78" fill="#fbe0d3"/>
+  <!-- bangs -->
+  <path d="M130 180 C128 120 170 100 205 102 C245 104 276 130 270 182 C250 150 230 140 214 128 C204 150 170 162 130 180Z" fill="#3b2b4a"/>
+  <!-- eyes -->
+  <ellipse cx="174" cy="200" rx="7" ry="9" fill="#2a1f36"/>
+  <ellipse cx="226" cy="200" rx="7" ry="9" fill="#2a1f36"/>
+  <circle cx="176" cy="197" r="2.4" fill="#fff"/>
+  <circle cx="228" cy="197" r="2.4" fill="#fff"/>
+  <!-- blush -->
+  <ellipse cx="160" cy="224" rx="13" ry="7" fill="#ffb3cf" opacity=".75"/>
+  <ellipse cx="240" cy="224" rx="13" ry="7" fill="#ffb3cf" opacity=".75"/>
+  <!-- smile -->
+  <path d="M188 232 Q200 244 212 232" fill="none" stroke="#2a1f36" stroke-width="4" stroke-linecap="round"/>
+  <!-- tiny bow -->
+  <path d="M250 120 l18 -12 l2 22 Z M250 120 l-6 -20 l20 6 Z" fill="#ffc6dd"/>
+  <circle cx="252" cy="118" r="5" fill="#ff9fc4"/>
+</svg>
