@@ -7,33 +7,79 @@ export const profile = {
   name: "Evelyn Hui",
   firstName: "Evelyn",
   lastName: "Hui",
-  title: "Software Engineering Student",
+  title: "Computer Science (Data Science) @ Monash University Malaysia",
+  shortTitle: "CS · Data Science @ Monash Malaysia",
+  tagline: "Turning data into thoughtful products — on the path to AI engineering.",
   motto: "keep your spirit free",
-  tagline: "I design and build quiet, thoughtful things for the web.",
-  location: "Melbourne, Australia",
+  location: "Kuala Lumpur, Malaysia",
+  timezone: "Asia/Kuala_Lumpur",
   email: "hello@example.com", // TODO: your public email
-  avatar: "/avatar.svg", // TODO: replace with your avatar image in /public
+  // Optional: use your own landscape photo instead, e.g. put it in /public and set "/hero.jpg"
+  heroImage: "",
   resumeUrl: "#", // TODO: link to your CV (e.g. /resume.pdf)
   socials: [
     { label: "GitHub", href: "https://github.com/" },
     { label: "LinkedIn", href: "https://www.linkedin.com/" },
-    { label: "Instagram", href: "https://www.instagram.com/" },
   ],
 };
 
 export const about = {
-  heading: "A little about me",
-  bio: "I'm a software engineering student drawn to the quiet space where code meets design. I like interfaces that feel calm and a little bit magical — like a meadow at dusk. Away from the screen I play violin, rally on the tennis court, and sit with a matcha and a good pastry.",
-  facts: [
-    { label: "Currently", value: "Studying @ Monash" },
-    { label: "Focus", value: "Frontend & creative dev" },
-    { label: "Off-screen", value: "Violin & tennis" },
-  ],
+  study: { degree: "Bachelor of Computer Science", major: "Data Science", school: "Monash University Malaysia", status: "Undergraduate" },
+  scholarship: { name: "Maxis Scholar", year: "2023" },
+  focus: ["Machine learning", "LLM applications", "Data visualisation"],
+  matcha: "Iced, oat milk. The unofficial sponsor of every model I've trained.",
+  tennis: "Weekend rallies — still working on that backhand.",
 };
 
-export const skills: string[][] = [
-  ["TypeScript", "React", "Next.js", "Tailwind CSS", "Three.js", "GSAP", "Figma", "Node.js"],
-  ["Python", "Java", "SQL", "Git", "Framer", "Firebase", "C", "UI / UX Design"],
+export type Tool = { name: string; icon?: string };
+
+// icon = a simple-icons export name (https://simpleicons.org), or leave it out
+export const toolGroups: { title: string; caption: string; tools: Tool[] }[] = [
+  {
+    title: "Data & ML",
+    caption: "Exploring, modelling, explaining.",
+    tools: [
+      { name: "Python", icon: "siPython" },
+      { name: "pandas", icon: "siPandas" },
+      { name: "NumPy", icon: "siNumpy" },
+      { name: "scikit-learn", icon: "siScikitlearn" },
+      { name: "PyTorch", icon: "siPytorch" },
+      { name: "Jupyter", icon: "siJupyter" },
+    ],
+  },
+  {
+    title: "AI engineering",
+    caption: "Shipping models people can use.",
+    tools: [
+      { name: "Hugging Face", icon: "siHuggingface" },
+      { name: "LangChain", icon: "siLangchain" },
+      { name: "FastAPI", icon: "siFastapi" },
+      { name: "Streamlit", icon: "siStreamlit" },
+      { name: "Docker", icon: "siDocker" },
+    ],
+  },
+  {
+    title: "Data stores & viz",
+    caption: "Where the data lives, and how it's shown.",
+    tools: [
+      { name: "SQL", icon: "siPostgresql" },
+      { name: "MySQL", icon: "siMysql" },
+      { name: "R", icon: "siR" },
+      { name: "Plotly", icon: "siPlotly" },
+      { name: "Apache Spark", icon: "siApachespark" },
+    ],
+  },
+  {
+    title: "Build & design",
+    caption: "Front ends and the craft around them.",
+    tools: [
+      { name: "TypeScript", icon: "siTypescript" },
+      { name: "React", icon: "siReact" },
+      { name: "Next.js", icon: "siNextdotjs" },
+      { name: "Git", icon: "siGit" },
+      { name: "Figma", icon: "siFigma" },
+    ],
+  },
 ];
 
 export type Project = {
@@ -108,38 +154,24 @@ export type TimelineItem = {
 
 export const timeline: TimelineItem[] = [
   {
-    period: "2026 — Now",
-    title: "Software Engineering Intern",
-    place: "Company Name",
-    description: "What you worked on, the stack, and the impact you had.",
-    kind: "work",
-  },
-  {
-    period: "2024 — 2027",
-    title: "Bachelor of Software Engineering",
-    place: "Monash University",
-    description: "Relevant units, clubs, awards or a WAM you're proud of.",
+    period: "2024 — Now",
+    title: "Bachelor of Computer Science — Data Science",
+    place: "Monash University Malaysia",
+    description: "Machine learning, statistics and data engineering. Add relevant units, clubs or awards here.",
     kind: "education",
   },
   {
-    period: "2025",
-    title: "Club / Volunteer Role",
+    period: "2023",
+    title: "Maxis Scholar",
+    place: "Maxis",
+    description: "Awarded the Maxis scholarship. Add a line on what it recognises or what you did with it.",
+    kind: "education",
+  },
+  {
+    period: "20XX",
+    title: "Internship / Project role",
     place: "Organisation",
-    description: "Leadership, events you ran, or communities you're part of.",
+    description: "What you worked on, the stack, and the impact you had.",
     kind: "work",
   },
 ];
-
-// ── The personal bits (sprinkled across the whole site) ───────
-export const music = {
-  // Paste a Spotify playlist link to show a real player inside the mini player, e.g.
-  // "https://open.spotify.com/playlist/xxxxxxxx"
-  spotifyPlaylist: "",
-  onRepeat: [
-    { song: "drivers license", artist: "Olivia Rodrigo" },
-    { song: "Dive", artist: "Olivia Dean" },
-    { song: "like i need u", artist: "keshi" },
-    { song: "From The Start", artist: "Laufey" },
-    { song: "vampire", artist: "Olivia Rodrigo" },
-  ],
-};

@@ -1,32 +1,52 @@
-import { skills } from "@/data/content";
+import {
+  siApachespark, siDocker, siFastapi, siFigma, siGit, siHuggingface, siJupyter, siLangchain, siMysql,
+  siNextdotjs, siNumpy, siPandas, siPlotly, siPostgresql, siPython, siPytorch, siR, siReact,
+  siScikitlearn, siStreamlit, siTypescript,
+} from "simple-icons";
+import Reveal, { SectionHead } from "./Reveal";
+import { toolGroups } from "@/data/content";
 
-function Row({ items, reverse, duration }: { items: string[]; reverse?: boolean; duration: string }) {
-  const loop = [...items, ...items];
-  return (
-    <div
-      className={`flex overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)] ${
-        reverse ? "marquee-reverse" : ""
-      }`}
-    >
-      <ul className="marquee-track flex shrink-0 items-center" style={{ ["--duration" as string]: duration }}>
-        {loop.map((s, i) => (
-          <li key={i} aria-hidden={i >= items.length} className="flex items-center whitespace-nowrap">
-            <span className={`px-6 font-serif text-4xl md:text-5xl ${i % 2 ? "italic text-ink/45" : "text-ink/80"}`}>{s}</span>
-            <span className="text-sm text-baby-blue">✦</span>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
+type Icon = { path: string; hex: string; title: string };
+// Only icons listed here are bundled. Add more from simple-icons as you need them.
+const ICONS: Record<string, Icon> = {
+  siApachespark, siDocker, siFastapi, siFigma, siGit, siHuggingface, siJupyter, siLangchain, siMysql,
+  siNextdotjs, siNumpy, siPandas, siPlotly, siPostgresql, siPython, siPytorch, siR, siReact,
+  siScikitlearn, siStreamlit, siTypescript,
+};
 
 export default function Skills() {
   return (
-    <section aria-label="Skills and tools" className="space-y-4 py-12">
-      <p className="mb-6 text-center text-xs uppercase tracking-[0.35em] text-muted">Tools I work with</p>
-      {skills.map((row, i) => (
-        <Row key={i} items={row} reverse={i % 2 === 1} duration={i % 2 ? "70s" : "56s"} />
-      ))}
+    <section id="toolkit" className="relative px-6 pb-28 md:pb-40">
+      <Reveal className="mx-auto max-w-5xl">
+        <SectionHead eyebrow="Toolkit" title="The tools I reach for." sub="From notebook to production — the stack behind my work." />
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {toolGroups.map((g) => (
+            <article key={g.title} className="reveal tile p-7">
+              <h3 className="text-lg font-semibold tracking-tight">{g.title}</h3>
+              <p className="mt-1 text-sm text-white/55">{g.caption}</p>
+              <ul className="mt-6 space-y-1">
+                {g.tools.map((t) => {
+                  const icon = t.icon ? ICONS[t.icon] : undefined;
+                  return (
+                    <li key={t.name} className="group flex items-center gap-3 rounded-xl px-2 py-2 transition-colors hover:bg-white/5">
+                      <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/[0.07] transition-colors group-hover:bg-white/90">
+                        {icon ? (
+                          <svg viewBox="0 0 24 24" className="h-4 w-4 fill-white/75 transition-[fill] duration-300" style={{ ["--brand" as string]: `#${icon.hex}` }} aria-hidden>
+                            <path d={icon.path} className="group-hover:fill-[var(--brand)]" />
+                          </svg>
+                        ) : (
+                          <span className="h-1.5 w-1.5 rounded-full bg-white/40" />
+                        )}
+                      </span>
+                      <span className="text-[15px] font-medium text-white/90">{t.name}</span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </article>
+          ))}
+        </div>
+      </Reveal>
     </section>
   );
 }

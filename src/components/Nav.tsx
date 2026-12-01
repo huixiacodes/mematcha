@@ -5,74 +5,65 @@ import { profile } from "@/data/content";
 
 const links = [
   { href: "#about", label: "About" },
+  { href: "#toolkit", label: "Toolkit" },
   { href: "#projects", label: "Work" },
   { href: "#experience", label: "Journey" },
   { href: "#contact", label: "Contact" },
 ];
 
+/** Thin translucent bar, like apple.com's global nav. */
 export default function Nav() {
-  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [solid, setSolid] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
+    const onScroll = () => setSolid(window.scrollY > window.innerHeight * 0.6);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   return (
-    <header className="fixed inset-x-0 top-4 z-50 flex justify-center px-4">
-      <nav
-        className={`glass glass-liquid flex w-full max-w-3xl items-center justify-between rounded-full px-3 py-2 transition-all duration-500 ${
-          scrolled ? "max-w-2xl" : ""
-        }`}
-      >
-        <a href="#top" className="flex items-center gap-2 rounded-full px-3 py-1.5 font-serif text-xl italic">
-          <img src="/deer.svg" alt="" className="h-8 w-8" />
-          {profile.firstName}
+    <header
+      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-500 ${
+        solid || open ? "material border-b border-white/10 text-white" : "bg-transparent text-white"
+      }`}
+    >
+      <nav className="mx-auto flex h-12 max-w-5xl items-center justify-between px-6 text-[13px]">
+        <a href="#top" className="font-semibold tracking-tight">
+          {profile.name}
         </a>
-
-        <ul className="hidden items-center gap-1 text-sm md:flex">
+        <ul className="hidden items-center gap-8 md:flex">
           {links.map((l) => (
             <li key={l.href}>
-              <a
-                href={l.href}
-                className="rounded-full px-4 py-2 text-ink/80 transition hover:bg-white/60 hover:text-ink"
-              >
+              <a href={l.href} className="opacity-80 transition hover:opacity-100">
                 {l.label}
               </a>
             </li>
           ))}
         </ul>
-
         <a
-          href="#contact"
-          className="hidden rounded-full bg-ink px-5 py-2 text-sm text-white transition hover:bg-accent md:inline-block"
+          href={profile.resumeUrl}
+          className={`hidden rounded-full px-3.5 py-1 text-xs font-medium transition md:inline-block ${
+            solid ? "bg-white text-ink hover:bg-white/90" : "bg-white/20 text-white hover:bg-white/30"
+          }`}
         >
-          Say hi ✦
+          Résumé
         </a>
-
         <button
           aria-label="Toggle menu"
           aria-expanded={open}
           onClick={() => setOpen((o) => !o)}
-          className="flex h-10 w-10 flex-col items-center justify-center gap-1.5 rounded-full md:hidden"
+          className="flex h-8 w-8 flex-col items-center justify-center gap-[5px] md:hidden"
         >
-          <span className={`h-0.5 w-5 bg-ink transition ${open ? "translate-y-1 rotate-45" : ""}`} />
-          <span className={`h-0.5 w-5 bg-ink transition ${open ? "-translate-y-1 -rotate-45" : ""}`} />
+          <span className={`h-px w-4 bg-current transition ${open ? "translate-y-[3px] rotate-45" : ""}`} />
+          <span className={`h-px w-4 bg-current transition ${open ? "-translate-y-[3px] -rotate-45" : ""}`} />
         </button>
       </nav>
-
       {open && (
-        <div className="glass absolute top-16 w-[calc(100%-2rem)] max-w-3xl rounded-3xl p-3 md:hidden">
+        <div className="mx-auto max-w-5xl px-6 pb-6 md:hidden">
           {links.map((l) => (
-            <a
-              key={l.href}
-              href={l.href}
-              onClick={() => setOpen(false)}
-              className="block rounded-2xl px-4 py-3 text-lg hover:bg-white/60"
-            >
+            <a key={l.href} href={l.href} onClick={() => setOpen(false)} className="block border-b border-white/10 py-3 text-lg font-semibold">
               {l.label}
             </a>
           ))}

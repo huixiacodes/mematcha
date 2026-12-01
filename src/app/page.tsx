@@ -1,24 +1,18 @@
-import SmoothScroll from "@/components/SmoothScroll";
-import Cursor from "@/components/Cursor";
-import LiquidGlassFilter from "@/components/LiquidGlassFilter";
+import Backdrop from "@/components/Backdrop";
 import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
 import Skills from "@/components/Skills";
 import Projects from "@/components/Projects";
 import Experience from "@/components/Experience";
-import MiniPlayer from "@/components/MiniPlayer";
 import Contact from "@/components/Contact";
 
 export default function Home() {
   return (
     <>
-      <SmoothScroll />
-      <Cursor />
-      <LiquidGlassFilter />
+      <Backdrop />
       <Nav />
-      <MiniPlayer />
-      <main>
+      <main className="relative z-10">
         <Hero />
         <About />
         <Skills />
