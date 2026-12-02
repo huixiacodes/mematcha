@@ -30,7 +30,7 @@ export const aboutScreen = {
     "Computer Science (Data Science) @ Monash University Malaysia",
     "Matcha addict",
     "Tennis on weekends",
-    "Violinist — Laufey covers",
+    "On Spotify 24/7",
     "Pastry hunter",
     "Into AI & product design now...",
   ],
