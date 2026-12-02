@@ -12,7 +12,6 @@ export const profile = {
   dial: "+60",
   timezone: "Asia/Kuala_Lumpur",
   photo: "/portrait.jpg",
-  showreel: { label: "'26 showreel", href: "" }, // TODO: link to your showreel video
   // Playlist for the "Audio" toggle. Put mp3s in /public/music and list them here.
   // Only use songs you have the rights to (royalty-free or your own recordings).
   // e.g. { title: "Morning Matcha", src: "/music/morning-matcha.mp3" }

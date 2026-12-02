@@ -323,9 +323,6 @@ export default function Experience() {
         <span className="text-[clamp(6rem,11vw,10rem)] font-medium leading-[0.78] tracking-[-0.06em] text-white mix-blend-difference">{pad(active + 1)}</span>
         <span className="mt-1 text-[12px] text-white mix-blend-difference">/{pad(n)}</span>
       </div>
-      <a href={profile.showreel.href || '#'} className="absolute bottom-5 right-5 z-10 flex items-center gap-2 text-[12px] underline underline-offset-2">
-        {profile.showreel.label} <span className="no-underline">▶</span>
-      </a>
       {p.href && (
         <a href={p.href} className="absolute bottom-5 left-1/2 z-10 hidden -translate-x-1/2 rounded-full bg-[#111] px-4 py-2 text-[12px] text-white transition hover:bg-[#7a3cff] md:block">
           View project ↗
