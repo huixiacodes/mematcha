@@ -41,7 +41,7 @@ export const aboutScreen = {
   ],
   and: "And",
   statement:
-    "Passionate about AI, product design and creating meaningful digital experiences — building with creativity, curiosity and care.",
+    "Passionate about AI, product design and creating meaningful digital experiences, building with creativity, curiosity and care.",
 };
 
 // Cards that pop up when you click an object inside your head.
