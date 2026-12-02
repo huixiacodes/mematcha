@@ -53,8 +53,16 @@ export default function Experience() {
   const spotifyEmbed = profile.spotify
     ? profile.spotify.replace('open.spotify.com/', 'open.spotify.com/embed/').split('?')[0] + '?utm_source=generator&theme=0'
     : '';
+  // Spotify: once opened the player stays mounted (so music keeps playing); the label only shows/hides it
+  const [playerOpen, setPlayerOpen] = useState(false);
   const toggleAudio = () => {
-    if (spotifyEmbed) return setAudioOn((v) => !v);
+    if (spotifyEmbed) {
+      if (!audioOn) {
+        setAudioOn(true);
+        setPlayerOpen(true);
+      } else setPlayerOpen((v) => !v);
+      return;
+    }
     if (audioOn) audio.current?.pause();
     else if (tracks.length) {
       if (audio.current?.src) audio.current.play().catch(() => {});
@@ -191,17 +199,39 @@ export default function Experience() {
           )}
         </button>
         {audioOn && spotifyEmbed && (
-          <div className="absolute left-0 top-7 w-[320px] overflow-hidden rounded-[12px] shadow-[0_18px_40px_-16px_rgba(0,0,0,0.35)]">
-            <iframe
-              title="Evelyn's Spotify playlist"
-              src={spotifyEmbed}
-              width="100%"
-              height="152"
-              loading="lazy"
-              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-              className="block border-0"
-            />
-          </div>
+          <>
+            <button type="button" onClick={() => setPlayerOpen((v) => !v)} className="text-[#666] hover:text-[#111]">
+              {playerOpen ? 'Hide ▴' : 'Show ▾'}
+            </button>
+            <div
+              className={`absolute left-0 top-7 w-[320px] transition-[opacity,transform] duration-300 ${
+                playerOpen ? 'translate-y-0 opacity-100' : 'pointer-events-none -translate-y-2 opacity-0'
+              }`}
+              aria-hidden={!playerOpen}
+            >
+              <div className="overflow-hidden rounded-[12px] shadow-[0_18px_40px_-16px_rgba(0,0,0,0.35)]">
+                <iframe
+                  title="Evelyn's Spotify playlist"
+                  src={spotifyEmbed}
+                  width="100%"
+                  height="152"
+                  loading="lazy"
+                  allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                  className="block border-0"
+                />
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  setAudioOn(false);
+                  setPlayerOpen(false);
+                }}
+                className="mt-1.5 text-[11px] text-[#666] hover:text-[#111]"
+              >
+                Turn audio off ✕
+              </button>
+            </div>
+          </>
         )}
         {audioOn && !spotifyEmbed && tracks.length > 0 && (
           <span className="flex max-w-[150px] items-center gap-1.5 text-[#666]">
