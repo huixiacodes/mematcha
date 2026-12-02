@@ -1,18 +1,18 @@
 import type { Metadata } from 'next';
-import { Geist } from 'next/font/google';
+import { Space_Grotesk } from 'next/font/google';
 import './globals.css';
-import { profile } from '@/data/content';
+import { profile, hero } from '@/data/content';
 
-const geist = Geist({ variable: '--font-geist', subsets: ['latin'] });
+const grotesk = Space_Grotesk({ variable: '--font-grotesk', subsets: ['latin'] });
 
 export const metadata: Metadata = {
-  title: `${profile.name} — ${profile.role}`,
-  description: `${profile.name}, ${profile.degree} at ${profile.school}.`,
+  title: `${profile.name} — ${profile.tagline}`,
+  description: hero.bio,
 };
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
-    <html lang="en" className={`${geist.variable} antialiased`}>
+    <html lang="en" className={`${grotesk.variable} antialiased`}>
       <body className="min-h-screen overflow-x-hidden">{children}</body>
     </html>
   );

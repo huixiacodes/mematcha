@@ -5,111 +5,113 @@
 
 export const profile = {
   name: "Evelyn Hui",
-  firstName: "Evelyn",
-  role: "Data Science",
-  school: "Monash University Malaysia",
-  degree: "Bachelor of Computer Science (Data Science)",
-  scholarship: "Maxis Scholar 2023",
-  email: "hello@example.com", // TODO: your public email
+  tagline: "AI x Tech x Design",
+  email: "huievelyn8@gmail.com",
   location: "Kuala Lumpur, Malaysia",
-  coords: "3.139003  101.686855",
   timezone: "Asia/Kuala_Lumpur",
-  updated: "12.2026",
-  resumeUrl: "#", // TODO: link to your CV (e.g. /resume.pdf)
-  socials: [
-    { label: "GH", name: "GitHub", href: "https://github.com/" },
-    { label: "LN", name: "LinkedIn", href: "https://www.linkedin.com/" },
-    { label: "IG", name: "Instagram", href: "https://www.instagram.com/" },
+  available: true,
+  links: [
+    { label: "LinkedIn", href: "https://www.linkedin.com/" }, // TODO: your LinkedIn URL
+    { label: "GitHub", href: "https://github.com/" }, // TODO: your GitHub URL
   ],
+  // Optional photo for the oval portrait (e.g. "/portrait.jpg").
+  // Leave empty to show the 3D avatar instead.
+  portrait: "",
 };
 
 export const hero = {
-  kicker: "Data Science · Monash University Malaysia",
-  headline: ["Growing data into", "something alive."],
-  mission:
-    "I study Computer Science (Data Science) at Monash University Malaysia as a Maxis Scholar. I'm growing into AI engineering — building models that are useful, honest, and a little bit beautiful.",
+  bio: "Evelyn is a creative technologist & AI+digital alchemist reimagining how technology shapes everyday life, one prototype at a time.",
+  stat: { value: "2026", label: ["Computer Science", "Graduate"] },
+  pillars: [
+    { icon: "network", title: "AI & Data", sub: "Intelligence + Insights" },
+    { icon: "spark", title: "Creative Tech", sub: "Ideas + Innovation" },
+    { icon: "layers", title: "Digital Products", sub: "Prototypes + Experiences" },
+  ],
+  // the big grey words that glide behind the portrait
+  marquee: ["Python", "PyTorch", "LangChain", "Figma", "Next.js", "SQL", "Hugging Face", "Streamlit"],
 };
 
 export const about = {
-  bio: "Computer Science (Data Science) student and Maxis Scholar. Turning data into things people can use.",
-  workingOn: [
-    { dot: "#0a0a0a", label: "Machine learning" },
-    { dot: "#ff5c8a", label: "LLM applications" },
-    { dot: "#0a0a0a", label: "Data visualisation" },
+  label: "/about",
+  statement: "I build meaningful digital products and turn ambitious ideas into real-world solutions.",
+  body: "With a background in Computer Science and Data Science, I work at the intersection of artificial intelligence, digital innovation, and human-centered technology, developing intelligent applications, designing digital experiences, and prototyping early-stage concepts.",
+  dials: [
+    { key: "A", label: "AI" },
+    { key: "B", label: "Product Design" },
+    { key: "C", label: "Data Science" },
+    { key: "D", label: "Product Strategy" },
   ],
-  stack: "Python · PyTorch · scikit-learn · SQL · pandas · TypeScript",
-  offline: "Matcha · Tennis · Violin",
-};
-
-// 3D avatar shown in the About section.
-// By default it's the built-in stylised Evelyn (src/components/avatar/createAvatar.ts):
-// black wavy hair, blue crop top, grey sweats, white sneakers, iced matcha.
-// To use a model file instead (e.g. from Avaturn + Mixamo), put it in /public/models
-// and set url: "/models/you.glb" plus the animation clip name inside it ("Walking").
-export const avatar = {
-  url: "",
-  animation: "Walking",
-};
-
-// Photo on the hanging lanyard badge. Put your photo in /public and update this.
-export const badge = {
-  front: "/badge-front.svg",
-  back: "/badge-back.svg",
+  // the little wave graph under the dials
+  fields: [
+    { label: "Machine Learning", color: "#1f9d6b" },
+    { label: "LLMs", color: "#ff8a3d" },
+    { label: "Data Viz", color: "#5aa9e6" },
+    { label: "Human-centered", color: "#f2a6dc" },
+  ],
+  // simple-icons names (https://simpleicons.org) — add new ones to ICONS in About.tsx
+  tools: ["siPython", "siPytorch", "siFigma"],
+  building: ["siHuggingface", "siStreamlit"],
 };
 
 export type Project = {
   title: string;
-  year: string;
-  tag: string;
-  description: string;
-  stack: string[];
-  href?: string;
-  // folder label colour (bguillaume-style folders) + card gradient
-  color: string;
-  gradient: [string, string];
-  // optional screenshot, e.g. "/projects/one.jpg"
-  image?: string;
+  years: string;
+  description: string[]; // one entry per paragraph
+  link?: { label: string; href: string };
+  tags: string[]; // colours of the little squares in the project index
+  image?: string; // e.g. "/projects/one.jpg"
+  tone: string; // card background if there's no image yet
 };
 
+// TODO: replace these placeholders with your own projects
 export const projects: Project[] = [
   {
     title: "Project One",
-    year: "2026",
-    tag: "ML",
-    description: "A short line on what it does, the data behind it, and the result you're proud of.",
-    stack: ["Python", "PyTorch", "FastAPI"],
-    href: "#",
-    color: "#2f6bff",
-    gradient: ["#dfe7ff", "#f4e9ff"],
+    years: "2026",
+    description: [
+      "One or two sentences on what it is and who it's for.",
+      "What you did — the model, the data, the product — and the result.",
+    ],
+    link: { label: "Website", href: "#" },
+    tags: ["#1f9d6b"],
+    tone: "#eef1ea",
   },
   {
     title: "Project Two",
-    year: "2026",
-    tag: "LLM",
-    description: "An LLM-powered tool: what problem it solves and how people use it.",
-    stack: ["LangChain", "Next.js", "Postgres"],
-    href: "#",
-    color: "#ff5c8a",
-    gradient: ["#ffe3ec", "#fff2e6"],
+    years: "2025 – 2026",
+    description: ["An AI / LLM project: the problem, your approach, and what shipped."],
+    link: { label: "Learn more", href: "#" },
+    tags: ["#ff8a3d", "#f2a6dc"],
+    tone: "#f3efef",
   },
   {
     title: "Project Three",
-    year: "2025",
-    tag: "VIZ",
-    description: "A data visualisation or dashboard that made a messy dataset easy to understand.",
-    stack: ["pandas", "Plotly", "Streamlit"],
-    href: "#",
-    color: "#8a5cff",
-    gradient: ["#ece4ff", "#e4f3ff"],
+    years: "2025",
+    description: ["A data science or visualisation project — the insight it unlocked."],
+    link: { label: "Website", href: "#" },
+    tags: ["#5aa9e6"],
+    tone: "#edf0f4",
   },
   {
     title: "Project Four",
-    year: "2025",
-    tag: "HACK",
-    description: "A hackathon or uni project — the idea, your role, and what you shipped.",
-    stack: ["TypeScript", "React", "Firebase"],
-    href: "#",
-    color: "#1f9d6b",
-    gradient: ["#e2f5ea", "#f2f7df"],
+    years: "2024",
+    description: ["A prototype, hackathon build or design exploration."],
+    link: { label: "Learn more", href: "#" },
+    tags: ["#1f9d6b", "#ff8a3d"],
+    tone: "#f2f2f2",
   },
 ];
+
+export const experiments = {
+  label: "/experiments",
+  intro: "Ideating, prototyping and building things I would like to see in this world is how I spend my nights and weekends.",
+  outro: "TODO: what you're currently exploring.", // TODO
+  // optional photos for the polaroids, e.g. ["/exp/1.jpg", ...]
+  polaroids: ["", "", ""],
+};
+
+export const contact = {
+  label: "/new_project",
+  heading: "Let's build something special",
+  words: ["evolve", "transform", "redefine", "emerge", "invent"],
+};

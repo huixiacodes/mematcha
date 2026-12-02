@@ -1,27 +1,57 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-geist), "Geist", system-ui, sans-serif;
+  --font-sans: var(--font-grotesk), "Space Grotesk", system-ui, sans-serif;
+  --color-paper: #f2f2f2;
+  --color-ink: #1c1c1c;
+  --color-mute: #8a8a8a;
+  --color-line: #dcdcdc;
 }
 
 html {
-  background: #fafafa;
+  background: #f2f2f2;
+  scroll-behavior: smooth;
 }
 
 body {
-  background: #fafafa;
-  color: #0a0a0a;
-  font-family: var(--font-geist), "Geist", system-ui, sans-serif;
+  background: #f2f2f2;
+  color: #1c1c1c;
+  font-family: var(--font-grotesk), "Space Grotesk", system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
-  background: #ffc4d6;
+  background: #d9f2e4;
+}
+
+/* faint blueprint grid */
+.grid-paper {
+  background-color: #ececec;
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.045) 1px, transparent 1px);
+  background-size: 12px 12px;
+}
+.grid-board {
+  background-color: #e8e8e8;
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.06) 1px, transparent 1px),
+    linear-gradient(rgba(0, 0, 0, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
+  background-size: 150px 150px, 150px 150px, 15px 15px, 15px 15px;
+}
+
+.marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee var(--marquee-duration, 60s) linear infinite;
+}
+@keyframes marquee {
+  to { transform: translateX(-50%); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-  }
+  html { scroll-behavior: auto; }
+  .marquee { animation: none; }
 }

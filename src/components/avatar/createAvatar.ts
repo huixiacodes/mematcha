@@ -222,8 +222,28 @@ export function createAvatar() {
     locks.push(l);
   }
 
-  // ── walk cycle ───────────────────────────────────────────────────────
-  const update = (t: number) => {
+  // ── animation: "walk" cycle, or "idle" portrait pose (breathing + matcha sips) ──
+  const update = (t: number, mode: 'walk' | 'idle' = 'walk') => {
+    if (mode === 'idle') {
+      const breathe = Math.sin(t * 1.6);
+      const sip = Math.max(0, Math.sin(t * 0.55) - 0.75) * 4; // every ~11s, lift the cup
+      legs[0].rotation.x = legs[1].rotation.x = 0;
+      knees[0].rotation.x = knees[1].rotation.x = 0;
+      hips.position.y = HIP_Y;
+      hips.rotation.y = 0;
+      torso.rotation.y = Math.sin(t * 0.4) * 0.05;
+      torso.scale.set(1, 1 + breathe * 0.006, 1);
+      leftArm.shoulder.rotation.x = Math.sin(t * 0.9) * 0.03;
+      leftArm.elbow.rotation.x = -0.1;
+      rightArm.shoulder.rotation.x = 0.15 + sip * 0.55;
+      rightArm.elbow.rotation.x = -1.35 - sip * 0.35;
+      head.rotation.y = Math.sin(t * 0.5) * 0.08;
+      head.rotation.x = -sip * 0.08 + Math.sin(t * 0.7) * 0.02;
+      head.rotation.z = Math.sin(t * 0.35) * 0.04;
+      hairGroup.rotation.x = Math.sin(t * 1.1) * 0.015;
+      hairGroup.rotation.z = Math.sin(t * 0.8) * 0.012;
+      return;
+    }
     const w = t * 4.2;
     const s = Math.sin(w);
     legs[0].rotation.x = s * 0.42;
@@ -236,6 +256,7 @@ export function createAvatar() {
     leftArm.shoulder.rotation.x = -s * 0.5;
     leftArm.elbow.rotation.x = -0.15 - Math.max(0, s) * 0.25;
     rightArm.shoulder.rotation.x = 0.15 + s * 0.06; // the matcha stays steady
+    rightArm.elbow.rotation.x = -1.35;
     head.rotation.y = s * 0.04;
     head.rotation.x = Math.sin(w * 2) * 0.015;
     hairGroup.rotation.x = Math.sin(w * 2 + 0.6) * 0.03;

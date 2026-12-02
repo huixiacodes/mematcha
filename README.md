@@ -1,6 +1,6 @@
 # mematcha — Evelyn Hui's portfolio
 
-Built with **Next.js 16**, **React Three Fiber**, **GSAP** and components from **[React Bits](https://reactbits.dev)**.
+A quiet, workbench-style portfolio built with **Next.js 16**, **Tailwind CSS 4**, **GSAP** and **React Three Fiber**.
 
 ## Run it
 
@@ -11,20 +11,22 @@ npm run dev
 
 Open http://localhost:3000.
 
-## What's inside
+## Sections
 
-- **Hero**: a Bloom Nest–style deer made of swaying grass and blossoms on a flowering nest, with petals drifting off (`src/components/BloomDeer.tsx`). Scrolling dives the camera into the blossom antlers while the mission statement sharpens out of a blur, a seedwell-style effect.
-- **About**: a layout in the style of bguillaume.info, with micro-type columns, project folders, a live Kuala Lumpur clock, a hanging **Lanyard** badge, and a walking 3D avatar shown in **Model Viewer**.
-- **Projects**: **Card Swap** stack with a **Border Glow** details card.
-- **Navigation**: **Gooey Nav** at the top and a **Staggered Menu**.
+- **Hero**: grid-paper background, the oval portrait (your photo, or the 3D avatar sipping matcha), large grey tool names gliding behind it, a short bio, and four stats with line icons
+- **/about**: the statement plus a hardware-style control panel. Its four dials can be dragged (AI · Product Design · Data Science · Product Strategy). Below them are a wave graph of focus areas and tool tiles.
+- **Work**: a numbered project index, then case studies with text on the left and an image card on the right
+- **/experiments**: a grid board with draggable polaroids
+- **/new_project**: drag the pill slider to reveal your email
 
 ## Make it yours
 
-| What | Where |
-| --- | --- |
-| All text, projects, links | `src/data/content.ts` |
-| Badge photo | put your photo in `/public` and set `badge.front` |
-| Avatar | built in code (`src/components/avatar/createAvatar.ts`); or set `avatar.url` to a GLB/FBX, e.g. from Avaturn + Mixamo |
-| Project images | set `image: "/projects/x.jpg"` on a project |
+Everything is in **`src/data/content.ts`**:
 
-React Bits components live in `src/components/rb/`. They are kept as shipped, apart from small changes marked `[portfolio patch]`.
+| What | Field |
+| --- | --- |
+| Photo in the oval (instead of the 3D avatar) | `profile.portrait = "/portrait.jpg"` (put the file in `/public`) |
+| LinkedIn / GitHub links | `profile.links` |
+| Projects (title, years, text, link, image) | `projects` |
+| Polaroid photos | `experiments.polaroids` |
+| Tool icons | `about.tools` / `about.building` ([simpleicons.org](https://simpleicons.org) names; add new ones to `ICONS` in `About.tsx`) |
