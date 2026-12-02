@@ -1,19 +1,19 @@
 import type { Metadata } from 'next';
-import { Inter_Tight } from 'next/font/google';
+import { Instrument_Sans } from 'next/font/google';
 import './globals.css';
-import { hero, profile } from '@/data/content';
+import { about, profile } from '@/data/content';
 
-const tight = Inter_Tight({ variable: '--font-tight', subsets: ['latin'] });
+const sans = Instrument_Sans({ variable: '--font-sans-ui', subsets: ['latin'] });
 
 export const metadata: Metadata = {
-  title: `${profile.name} — ${hero.headline.join(' ')}`,
-  description: `${profile.name}, ${hero.headline.join(' ')} ${hero.sub}`,
+  title: `${profile.name} — ${about.title}`,
+  description: `${profile.name}, ${about.title} ${about.intro}`,
 };
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
-    <html lang="en" className={`${tight.variable} antialiased`}>
-      <body className="min-h-screen overflow-x-hidden">{children}</body>
+    <html lang="en" className={`${sans.variable} antialiased`}>
+      <body className="overflow-hidden">{children}</body>
     </html>
   );
 }

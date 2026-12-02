@@ -5,50 +5,110 @@
 
 export const profile = {
   name: "Evelyn Hui",
+  short: "EVELYN HUI",
   email: "huievelyn8@gmail.com",
+  city: "Kuala Lumpur",
+  country: "my",
+  dial: "+60",
+  timezone: "Asia/Kuala_Lumpur",
+  photo: "/portrait.jpg",
+  showreel: { label: "'26 showreel", href: "" }, // TODO: link to your showreel video
   links: [
-    { label: "LinkedIn", href: "https://www.linkedin.com/" }, // TODO: your LinkedIn URL
-    { label: "GitHub", href: "https://github.com/" }, // TODO: your GitHub URL
+    { label: "LinkedIn", href: "https://www.linkedin.com/" }, // TODO
+    { label: "GitHub", href: "https://github.com/" }, // TODO
   ],
-  // cut-out photo (transparent background) used in the hero
-  cutout: "/portrait-cutout.webp",
-  // round photo used in "Let's work together"
-  avatar: "/portrait.jpg",
-};
-
-export const hero = {
-  headline: ["Creative Tech", "Builder"],
-  sub: "specialized in AI, product design and data science.",
 };
 
 export const about = {
-  label: ["Maxis Scholar '23 · Data Science @ ", "Monash"], // second part is highlighted
-  headline: "I build with creativity.",
-  // Your showreel: put a video in /public (e.g. /reel.mp4) and set it here.
-  reel: "",
-  // words wrapped in *asterisks* are highlighted
-  statement: "Exploring *AI,* *product* *design,* and *data* *science* to bring meaningful ideas to life.",
+  title: "Creative Tech Builder",
+  intro: "specialized in AI, product design and data science.",
+  body: [
+    "Maxis Scholar '23 · Computer Science (Data Science) @ Monash University Malaysia.",
+    "I build with creativity — exploring AI, product design, and data science to bring meaningful ideas to life.",
+  ],
+  focus: ["AI", "Product Design", "Data Science", "Product Strategy"],
 };
 
-export type Work = {
-  title: string;
-  year: string;
-  tags: string[];
+export type Project = {
+  category: string;
+  name: string;
   description: string;
+  role: string[];
+  launch: string;
+  recognition: string[];
+  swatches: [string, string, string];
   href?: string;
-  image?: string; // e.g. "/works/one.jpg"
-  tone: string; // card colour until you add an image
+  image?: string; // put a screenshot in /public/work and set e.g. "/work/one.jpg"
+  // poster used until you add an image: [background, ink, accent]
+  poster: [string, string, string];
 };
 
-// TODO: replace these placeholders with your recent projects
-export const works: Work[] = [
-  { title: "Project One", year: "2026", tags: ["AI", "Product"], description: "A short line about what it does and the result.", href: "#", tone: "#f0f0f0" },
-  { title: "Project Two", year: "2026", tags: ["Data Science"], description: "A short line about what it does and the result.", href: "#", tone: "#e9eef2" },
-  { title: "Project Three", year: "2025", tags: ["Product Design"], description: "A short line about what it does and the result.", href: "#", tone: "#e4eef7" },
-  { title: "Project Four", year: "2025", tags: ["AI", "Data"], description: "A short line about what it does and the result.", href: "#", tone: "#dde9f4" },
+// TODO: replace these placeholders with your real projects
+export const projects: Project[] = [
+  {
+    category: "AI Product",
+    name: "PROJECT ONE",
+    description: "One line on what it is, who it's for and what made it special.",
+    role: ["Product Design", "ML Engineering"],
+    launch: "March 2026",
+    recognition: ["Add awards or results here"],
+    swatches: ["#9fd4ff", "#0f1b2d", "#fafafa"],
+    href: "#",
+    poster: ["#0f1b2d", "#fafafa", "#9fd4ff"],
+  },
+  {
+    category: "Data Science",
+    name: "PROJECT TWO",
+    description: "A data science project — the question, the model and the insight.",
+    role: ["Data Analysis", "Visualisation"],
+    launch: "January 2026",
+    recognition: ["Hackathon finalist"],
+    swatches: ["#e9e6df", "#1a1a1a", "#ff6a3d"],
+    href: "#",
+    poster: ["#e9e6df", "#1a1a1a", "#ff6a3d"],
+  },
+  {
+    category: "Product Design",
+    name: "PROJECT THREE",
+    description: "A product design case study — from research to a shipped prototype.",
+    role: ["UX Research", "UI Design"],
+    launch: "October 2025",
+    recognition: ["Add a highlight"],
+    swatches: ["#c8b6ff", "#16112a", "#ffffff"],
+    href: "#",
+    poster: ["#c8b6ff", "#16112a", "#ffffff"],
+  },
+  {
+    category: "LLM Application",
+    name: "PROJECT FOUR",
+    description: "An LLM-powered tool that makes something everyday a little easier.",
+    role: ["Prompt Engineering", "Full-stack"],
+    launch: "July 2025",
+    recognition: ["Add a highlight"],
+    swatches: ["#1f9d6b", "#0b1410", "#e6f5ec"],
+    href: "#",
+    poster: ["#0b1410", "#e6f5ec", "#1f9d6b"],
+  },
+  {
+    category: "Creative Tech",
+    name: "PROJECT FIVE",
+    description: "An experiment at the edge of code and design.",
+    role: ["Creative Coding"],
+    launch: "April 2025",
+    recognition: ["Add a highlight"],
+    swatches: ["#ffd23f", "#111111", "#fafafa"],
+    href: "#",
+    poster: ["#ffd23f", "#111111", "#2b59ff"],
+  },
+  {
+    category: "Data Visualisation",
+    name: "PROJECT SIX",
+    description: "A dashboard that turns a messy dataset into a clear story.",
+    role: ["Data Engineering", "Dashboard Design"],
+    launch: "December 2024",
+    recognition: ["Add a highlight"],
+    swatches: ["#ff8fb1", "#2a0f1c", "#fff2f6"],
+    href: "#",
+    poster: ["#fff2f6", "#2a0f1c", "#ff8fb1"],
+  },
 ];
-
-export const contact = {
-  lines: ["Let's work", "together"],
-  prompt: "Drop me an email:",
-};
