@@ -4,7 +4,6 @@ import { useRef } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { profile } from '@/data/content';
-import Girl from './Girl';
 
 const NAME_COLOR = '#7a3cff'; // purple
 
@@ -22,14 +21,19 @@ export default function Intro({ onDone }: { onDone: () => void }) {
         return;
       }
       const tl = gsap.timeline({ onComplete: onDone });
-      // the panel slides in from the right; the name inside counter-slides so it stays put on screen
-      tl.set('.in-panel', { xPercent: 100 })
-        .set('.in-name-wrap', { xPercent: -100 })
-        .to('.in-panel', { xPercent: 30, duration: 1.1, ease: 'power2.out' }, 0.5)
-        .to('.in-name-wrap', { xPercent: -30, duration: 1.1, ease: 'power2.out' }, 0.5)
-        .to('.in-panel', { xPercent: 0, duration: 1.6, ease: 'power1.inOut' }, '>-0.05')
-        .to('.in-name-wrap', { xPercent: 0, duration: 1.6, ease: 'power1.inOut' }, '<')
-        .to('.in-girl', { x: '-22vw', opacity: 0, duration: 0.6, ease: 'power2.in' }, '>-0.2')
+      // the white panel grows from the left as she pushes the dark away; the name inside
+      // counter-slides so it stays put on screen and is revealed by the white
+      gsap.to('.in-girl', { y: -10, rotate: 7, duration: 0.28, ease: 'sine.inOut', yoyo: true, repeat: 9 });
+      tl.set('.in-panel', { xPercent: -100 })
+        .set('.in-name-wrap', { xPercent: 100 })
+        .set('.in-edge', { left: '0%' })
+        .to('.in-panel', { xPercent: -62, duration: 1.1, ease: 'power2.out' }, 0.4)
+        .to('.in-name-wrap', { xPercent: 62, duration: 1.1, ease: 'power2.out' }, 0.4)
+        .to('.in-edge', { left: '38%', duration: 1.1, ease: 'power2.out' }, 0.4)
+        .to('.in-panel', { xPercent: 0, duration: 1.7, ease: 'power1.inOut' }, '>-0.05')
+        .to('.in-name-wrap', { xPercent: 0, duration: 1.7, ease: 'power1.inOut' }, '<')
+        .to('.in-edge', { left: '100%', duration: 1.7, ease: 'power1.inOut' }, '<')
+        .to('.in-girl', { x: '24vw', rotate: 12, opacity: 0, duration: 0.6, ease: 'power2.in' }, '>-0.25')
         .to('.in-name', { scale: 1.04, duration: 0.8, ease: 'power2.out' }, '<0.2')
         .to(root.current, { opacity: 0, duration: 0.7, ease: 'power2.inOut' }, '>0.25');
     },
@@ -54,9 +58,11 @@ export default function Intro({ onDone }: { onDone: () => void }) {
           </p>
         </div>
         {/* the girl rides on the panel's left edge, pushing it (in front of the name) */}
-        <div className="in-girl absolute bottom-[8vh] left-0 z-10 h-[46vh] w-auto -translate-x-[14%]">
-          <Girl className="girl-walk h-full w-auto" />
-        </div>
+      </div>
+      {/* she travels with the panel's edge (outside the panel so she isn't clipped) */}
+      <div className="in-edge absolute bottom-[3vh] left-0 z-10 h-[78vh] -translate-x-[62%]">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/art/girl-full.webp" alt="" className="in-girl h-full w-auto origin-bottom select-none" draggable={false} />
       </div>
       <p className="absolute bottom-6 right-6 text-[11px] uppercase tracking-[0.1em] text-[#888]">Click to skip</p>
     </div>

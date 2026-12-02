@@ -18,15 +18,6 @@ body {
 
 ::selection { background: #7a3cff; color: #fff; }
 
-/* the illustrated girl's two-step walk */
-.girl-walk .girl-legB { visibility: hidden; }
-.girl-walk .girl-legA { animation: stepA 0.5s steps(1) infinite; }
-.girl-walk .girl-legB { animation: stepB 0.5s steps(1) infinite; }
-@keyframes stepA { 0% { visibility: visible; } 50% { visibility: hidden; } }
-@keyframes stepB { 0% { visibility: hidden; } 50% { visibility: visible; } }
-.girl-walk { animation: bob 0.25s ease-in-out infinite alternate; }
-@keyframes bob { to { transform: translateY(-4px); } }
-
 .font-display { font-family: var(--font-display), "Barlow Condensed", sans-serif; letter-spacing: -0.005em; }
 
 .eq { height: 30%; animation: eq 0.8s ease-in-out infinite alternate; }

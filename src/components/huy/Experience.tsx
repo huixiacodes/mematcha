@@ -307,7 +307,7 @@ export default function Experience() {
         </section>
       </div>
 
-      <AboutScreen visible={view === 'about' && !intro} />
+      <AboutScreen visible={view === 'about'} ready={!intro} />
 
       {intro && <Intro onDone={finishIntro} />}
     </main>
