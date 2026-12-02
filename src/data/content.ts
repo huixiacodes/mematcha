@@ -30,7 +30,7 @@ export const aboutScreen = {
     "Maxis Scholar 2023",
     "Computer Science (Data Science) @ Monash University Malaysia",
     "Matcha addict",
-    "Tennis on weekends",
+    "Pilates on weekends",
     "On Spotify 24/7",
     "Pastry hunter",
     "Into AI & product design now...",
@@ -55,13 +55,13 @@ export const headTopics: Record<string, HeadTopic> = {
     signature: "-The iced matcha sweating on her desk",
   },
   "item-10": {
-    title: "Tennis",
-    emoji: "🎾",
+    title: "Pilates",
+    emoji: "🧘‍♀️",
     text: [
-      "Weekends are ours. She shows up with big energy and an even bigger forehand. The backhand? We're working on it.",
-      "She says tennis is where she switches her brain off. I've seen her analyse her own serve stats though, so... not entirely off.",
+      "Reformer days are our days. She walks in calm, leaves shaking, and somehow books the next class on the way out.",
+      "She says it's where she switches her brain off. I've seen her count every rep in perfect sets of ten though, so... not entirely off.",
     ],
-    signature: "-Her racket, slightly overworked",
+    signature: "-Her pilates mat, rolled up by the door",
   },
   "item-01": {
     title: "Music",
