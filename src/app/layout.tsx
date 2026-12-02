@@ -7,7 +7,7 @@ const sans = Instrument_Sans({ variable: '--font-sans-ui', subsets: ['latin'] })
 const display = Barlow_Condensed({ variable: '--font-display', subsets: ['latin'], weight: ['500'] });
 
 export const metadata: Metadata = {
-  title: `${profile.name} — ${about.title}`,
+  title: profile.name,
   description: `${profile.name}, ${about.title} ${about.intro}`,
 };
 

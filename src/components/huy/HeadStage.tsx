@@ -6,6 +6,7 @@ import gsap from 'gsap';
 import { aboutScreen, headTopics } from '@/data/content';
 import TopicCard from './TopicCard';
 import { HEAD_ITEMS, HEAD_OPEN } from './headItems';
+// (HEAD_OPEN.y marks where objects emerge in the original drawing's coordinates)
 
 /**
  * Evelyn's illustrated head.
@@ -89,11 +90,20 @@ export default function HeadStage({ active }: { active: boolean }) {
         y: ((HEAD_OPEN.y + 4 - it.y) / 100) * sh - h.offsetHeight / 2,
       };
     };
+    const op1 = q('.op-1'), op2 = q('.op-2'), body = q('.op-body'), lid = q('.op-lid');
     if (open) {
       const tl = gsap.timeline();
-      tl.to(closed.current, { scaleY: 0.86, scaleX: 1.08, duration: 0.12, ease: 'power2.in' })
+      // squash (bracing) → lid lifting → lid pops off while everything bursts out
+      tl.set(q('.hs-open'), { autoAlpha: 1 })
         .set(closed.current, { autoAlpha: 0 })
-        .fromTo(q('.hs-open'), { autoAlpha: 1, scaleY: 1.14, scaleX: 0.92 }, { scaleY: 1, scaleX: 1, duration: 0.7, ease: 'elastic.out(1,0.5)' })
+        .set([op2, body, lid], { autoAlpha: 0 })
+        .fromTo(op1, { autoAlpha: 1, scaleY: 0.9, scaleX: 1.06 }, { scaleY: 1, scaleX: 1, duration: 0.16, ease: 'power2.out' })
+        .set(op1, { autoAlpha: 0 })
+        .set(op2, { autoAlpha: 1 })
+        .set(op2, { autoAlpha: 0 }, '+=0.13')
+        .set([body, lid], { autoAlpha: 1, x: 0, y: 0, rotate: 0 })
+        .fromTo(body, { scaleY: 1.06, scaleX: 0.96 }, { scaleY: 1, scaleX: 1, duration: 0.6, ease: 'elastic.out(1,0.5)' })
+        .to(lid, { y: -140, x: -70, rotate: -40, autoAlpha: 0, duration: 0.75, ease: 'power2.out' }, '<')
         .fromTo(
           items,
           {
@@ -133,8 +143,15 @@ export default function HeadStage({ active }: { active: boolean }) {
       ease: 'power3.in',
       stagger: { each: 0.015 },
     })
+      // lid drops back on, then the head closes up
+      .to(lid, { y: 0, x: 0, rotate: 0, autoAlpha: 1, duration: 0.3, ease: 'power2.in' }, '-=0.15')
+      .set([body, lid], { autoAlpha: 0 })
+      .set(op2, { autoAlpha: 1 })
+      .set(op2, { autoAlpha: 0 }, '+=0.1')
+      .set(op1, { autoAlpha: 1 })
+      .set(op1, { autoAlpha: 0 }, '+=0.1')
       .set(q('.hs-open'), { autoAlpha: 0 })
-      .fromTo(closed.current, { autoAlpha: 1, scaleY: 0.86, scaleX: 1.08 }, { scaleY: 1, scaleX: 1, duration: 0.7, ease: 'elastic.out(1,0.5)' });
+      .fromTo(closed.current, { autoAlpha: 1, scaleY: 0.9, scaleX: 1.06 }, { scaleY: 1, scaleX: 1, duration: 0.7, ease: 'elastic.out(1,0.5)' });
     return () => {
       tl.kill();
     };
@@ -171,16 +188,25 @@ export default function HeadStage({ active }: { active: boolean }) {
           </div>
         </button>
 
-        {/* open head + what's inside */}
+        {/* opening frames (aligned to the closed head; extra room above for the lid) */}
         <button
           type="button"
           aria-label="Close my head"
           onClick={() => setOpen(false)}
-          className="hs-open invisible absolute origin-bottom cursor-pointer opacity-0"
-          style={{ left: `${HEAD_OPEN.x}%`, top: `${HEAD_OPEN.y}%`, width: `${HEAD_OPEN.w}%` }}
+          className="hs-open invisible absolute left-[14%] top-[21.6%] aspect-[800/1180] w-[72%] cursor-pointer opacity-0"
         >
-          <img src={HEAD_OPEN.src} alt="" className="w-full select-none" draggable={false} />
+          {['op-1', 'op-2', 'op-body', 'op-lid'].map((c) => (
+            <img
+              key={c}
+              src={`/art/${c === 'op-1' ? 'open-1' : c === 'op-2' ? 'open-2' : c === 'op-body' ? 'open-body' : 'open-lid'}.webp`}
+              alt=""
+              className={`${c} invisible absolute inset-0 h-full w-full origin-bottom select-none opacity-0`}
+              draggable={false}
+            />
+          ))}
         </button>
+        {/* objects sit 4.5% higher than in the original drawing so they rise out of the new rim */}
+        <div className="pointer-events-none absolute inset-0 -translate-y-[4.5%] [&>*]:pointer-events-auto">
         {HEAD_ITEMS.map((it, i) => {
           const key = it.src.split('/').pop()!.replace('.webp', '');
           const topic = headTopics[key];
@@ -201,6 +227,7 @@ export default function HeadStage({ active }: { active: boolean }) {
           />
           );
         })}
+        </div>
       </div>
 
       {/* speech bubble on hover */}
