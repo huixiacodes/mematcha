@@ -211,11 +211,11 @@ export default function Experience() {
             </span>
           ))}
         </span>
-        <span className="text-[#666]">Launch</span>
+        <span className={p.launch ? 'text-[#666]' : 'invisible'}>Launch</span>
         <span>{p.launch}</span>
         <span />
         <span />
-        <span className="text-[#666]">Recognition</span>
+        <span className={p.recognition.length ? 'text-[#666]' : 'invisible'}>Recognition</span>
         <span>
           {p.recognition.map((r) => (
             <span key={r} className="block">

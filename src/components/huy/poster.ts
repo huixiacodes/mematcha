@@ -50,12 +50,18 @@ export function makePoster(p: Project, i: number, n: number) {
   g.textAlign = 'right';
   g.fillText(`${String(i + 1).padStart(2, '0')} / ${String(n).padStart(2, '0')}`, W - 70, 100);
   g.textAlign = 'left';
-  g.font = '600 150px "Instrument Sans", Helvetica, Arial, sans-serif';
   const words = p.name.split(' ');
-  words.forEach((w, k) => g.fillText(w, 64, H - 90 - (words.length - 1 - k) * 140));
+  let size = 150;
+  const fit = () => (g.font = `600 ${size}px "Instrument Sans", Helvetica, Arial, sans-serif`);
+  fit();
+  while (size > 70 && Math.max(...words.map((w) => g.measureText(w).width)) > W - 130) {
+    size -= 6;
+    fit();
+  }
+  words.forEach((w, k) => g.fillText(w, 64, H - 90 - (words.length - 1 - k) * size * 0.93));
   g.font = '400 28px "Instrument Sans", Helvetica, Arial, sans-serif';
   g.globalAlpha = 0.7;
-  g.fillText(p.launch, 70, H - 40);
+  if (p.launch) g.fillText(p.launch, 70, H - 40);
   g.globalAlpha = 1;
   return c;
 }
