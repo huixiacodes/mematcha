@@ -13,10 +13,30 @@ export const profile = {
   timezone: "Asia/Kuala_Lumpur",
   photo: "/portrait.jpg",
   showreel: { label: "'26 showreel", href: "" }, // TODO: link to your showreel video
+  // song for the "Audio" toggle — put an mp3 in /public (e.g. "/song.mp3") and set it here
+  audio: "",
   links: [
     { label: "LinkedIn", href: "https://www.linkedin.com/" }, // TODO
     { label: "GitHub", href: "https://github.com/" }, // TODO
   ],
+};
+
+// the About screen shown right after the intro
+export const aboutScreen = {
+  year: ["20", "04"], // the big numbers behind your head
+  bubble: "Ever wondered what's brewing inside my head?",
+  facts: [
+    "Maxis Scholar 2023",
+    "Computer Science (Data Science) @ Monash University Malaysia",
+    "Matcha addict",
+    "Tennis on weekends",
+    "Violinist — Laufey covers",
+    "Pastry hunter",
+    "Into AI & product design now...",
+  ],
+  and: "And",
+  statement:
+    "Passionate about AI, product design and creating meaningful digital experiences — building with creativity, curiosity and care.",
 };
 
 export const about = {

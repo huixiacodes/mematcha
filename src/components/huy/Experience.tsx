@@ -4,14 +4,16 @@
 import dynamic from 'next/dynamic';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
-import { about, profile, projects } from '@/data/content';
+import { profile, projects } from '@/data/content';
 import { scroll } from './scroll';
 import Clock from './Clock';
 import Intro from './Intro';
+import AboutScreen from './AboutScreen';
 
 const Ribbon = dynamic(() => import('./Ribbon'), { ssr: false });
 
-type Panel = 'about' | 'contact' | null;
+type Panel = 'contact' | null;
+type View = 'about' | 'work';
 const pad = (v: number) => String(v).padStart(2, '0');
 
 export default function Experience() {
@@ -19,6 +21,32 @@ export default function Experience() {
   const [active, setActive] = useState(0);
   const [intro, setIntro] = useState(true);
   const [panel, setPanel] = useState<Panel>(null);
+  const [view, setView] = useState<View>('about');
+  const spun = useRef(false);
+  const showWork = useCallback(() => {
+    setView('work');
+    if (!spun.current) {
+      spun.current = true;
+      scroll.target = 0; // the ribbon spins in to 01 the first time
+    }
+  }, []);
+  const navigate = (to: 'work' | 'about' | 'contact') => {
+    if (to === 'contact') return setPanel('contact');
+    setPanel(null);
+    if (to === 'work') showWork();
+    else setView('about');
+  };
+  // audio toggle (plays profile.audio if set)
+  const [audioOn, setAudioOn] = useState(false);
+  const audio = useRef<HTMLAudioElement | null>(null);
+  const toggleAudio = () => {
+    if (profile.audio) {
+      audio.current ??= Object.assign(new Audio(profile.audio), { loop: true, volume: 0.6 });
+      if (audioOn) audio.current.pause();
+      else audio.current.play().catch(() => {});
+    }
+    setAudioOn((v) => !v);
+  };
   const idle = useRef<number | undefined>(undefined);
 
   // the ribbon spins in from the last project down to 01 when the intro ends
@@ -26,10 +54,7 @@ export default function Experience() {
     scroll.reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     scroll.current = scroll.target = n * 2 - 1;
   }, [n]);
-  const finishIntro = useCallback(() => {
-    setIntro(false);
-    scroll.target = 0;
-  }, []);
+  const finishIntro = useCallback(() => setIntro(false), []);
 
   // wheel / touch / keys drive the ribbon; it settles on the nearest card
   useEffect(() => {
@@ -40,6 +65,10 @@ export default function Experience() {
     const onWheel = (e: WheelEvent) => {
       if (panel) return;
       e.preventDefault();
+      if (view === 'about') {
+        if (e.deltaY > 30) showWork();
+        return;
+      }
       const d = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
       scroll.target += Math.max(-1.2, Math.min(1.2, d * 0.0022));
       settle();
@@ -49,6 +78,10 @@ export default function Experience() {
     const onTouchMove = (e: TouchEvent) => {
       if (panel) return;
       const y = e.touches[0].clientY;
+      if (view === 'about') {
+        if (ty - y > 40) showWork();
+        return;
+      }
       scroll.target += (ty - y) * 0.008;
       ty = y;
       settle();
@@ -56,6 +89,10 @@ export default function Experience() {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setPanel(null);
       if (panel) return;
+      if (view === 'about') {
+        if (e.key === 'ArrowDown' || e.key === 'PageDown') showWork();
+        return;
+      }
       if (e.key === 'ArrowDown' || e.key === 'ArrowRight' || e.key === 'PageDown') scroll.target = Math.round(scroll.target) + 1;
       if (e.key === 'ArrowUp' || e.key === 'ArrowLeft' || e.key === 'PageUp') scroll.target = Math.round(scroll.target) - 1;
     };
@@ -69,7 +106,7 @@ export default function Experience() {
       window.removeEventListener('touchmove', onTouchMove);
       window.removeEventListener('keydown', onKey);
     };
-  }, [panel]);
+  }, [panel, view, showWork]);
 
   const goTo = (i: number) => {
     const cur = Math.round(scroll.target);
@@ -94,7 +131,7 @@ export default function Experience() {
       <Ribbon projects={projects} onActive={setActive} />
 
       {/* ── left rail: vertical logo + photo ───────────────────── */}
-      <div className="absolute left-4 top-5 z-10 flex gap-2 md:left-5">
+      <div className="absolute left-4 top-5 z-30 flex gap-2 md:left-5">
         <p className="text-[26px] font-semibold leading-none tracking-[-0.03em] [writing-mode:vertical-rl] rotate-180">
           {profile.short}
           <sup className="text-[11px]">©</sup>
@@ -111,20 +148,20 @@ export default function Experience() {
       </div>
 
       {/* ── menu ───────────────────────────────────────────────── */}
-      <nav className="absolute left-[200px] top-5 z-10 hidden md:block">
+      <nav className="absolute left-[200px] top-5 z-30 hidden md:block">
         <p className="text-[12px] text-[#555]">Menu</p>
         <ul className="mt-8 text-[22px] font-medium uppercase leading-[0.95] tracking-[-0.02em]">
           {(
             [
-              ['work', null],
-              ['about', 'about'],
-              ['contact', 'contact'],
+              'work',
+              'about',
+              'contact',
             ] as const
-          ).map(([label, target]) => {
-            const on = (panel ?? null) === target;
+          ).map((label) => {
+            const on = panel ? label === 'contact' : label === view;
             return (
               <li key={label}>
-                <button type="button" onClick={() => setPanel(target)} className="group flex items-center gap-3 uppercase">
+                <button type="button" onClick={() => navigate(label)} className="group flex items-center gap-3 uppercase">
                   <span className={`transition-all duration-300 ${on ? 'w-6 opacity-100' : 'w-0 opacity-0 group-hover:w-6 group-hover:opacity-100'} overflow-hidden`}>→</span>
                   {label}
                 </button>
@@ -135,16 +172,29 @@ export default function Experience() {
       </nav>
 
       {/* ── top line ───────────────────────────────────────────── */}
-      <div className="absolute left-1/2 top-5 z-10 hidden -translate-x-[150%] items-center gap-2 text-[12px] lg:flex">
-        <span className="h-1.5 w-1.5 rounded-full bg-[#7a3cff]" /> Available for work
-      </div>
-      <div className="absolute left-1/2 top-5 z-10 hidden text-[12px] leading-tight mix-blend-difference text-white md:block">
+      <button type="button" onClick={toggleAudio} className="absolute left-[39%] top-5 z-30 hidden items-center gap-1.5 text-[12px] md:flex">
+        <span className="text-[#666]">Audio</span>
+        <span className="font-medium">{audioOn ? 'On' : 'Off'}</span>
+        {audioOn ? (
+          <span className="flex h-3 items-end gap-[2px]">
+            {[0, 1, 2].map((i) => (
+              <span key={i} className="eq w-[2px] bg-[#111]" style={{ animationDelay: `${i * 0.15}s` }} />
+            ))}
+          </span>
+        ) : (
+          <span>—</span>
+        )}
+      </button>
+      <div className="absolute left-1/2 top-5 z-30 hidden text-[12px] leading-tight md:block">
         <p>Working globally</p>
         <p className="opacity-70">
           {profile.city}, <Clock />
         </p>
       </div>
-      <div className="absolute right-5 top-5 z-10 flex gap-3 text-[12px]">
+      <div className="absolute right-5 top-5 z-30 flex items-center gap-3 rounded-full bg-[#ececec]/80 pl-2 text-[12px]">
+        <span className="hidden items-center gap-1.5 lg:flex">
+          <span className="h-1.5 w-1.5 rounded-full bg-[#7a3cff]" /> Available for work ·
+        </span>
         <span className="hidden text-[#666] sm:inline">For inquiries</span>
         <a href={`mailto:${profile.email}`} className="underline underline-offset-2">
           {profile.email}
@@ -214,14 +264,14 @@ export default function Experience() {
       )}
 
       {/* mobile menu */}
-      <div className="absolute left-5 top-[150px] z-10 flex gap-4 text-[13px] font-medium uppercase md:hidden">
-        <button type="button" onClick={() => setPanel('about')}>About</button>
+      <div className="absolute right-5 top-14 z-30 flex gap-4 text-[13px] font-medium uppercase md:hidden">
+        <button type="button" onClick={() => (view === 'about' ? showWork() : setView('about'))}>{view === 'about' ? 'Work' : 'About'}</button>
         <button type="button" onClick={() => setPanel('contact')}>Contact</button>
       </div>
 
       {/* ── about / contact panels ────────────────────────────── */}
       <div
-        className={`absolute inset-0 z-40 transition-[opacity,visibility] duration-500 ${panel ? 'visible opacity-100' : 'invisible opacity-0'}`}
+        className={`absolute inset-0 z-[45] transition-[opacity,visibility] duration-500 ${panel ? 'visible opacity-100' : 'invisible opacity-0'}`}
         onClick={() => setPanel(null)}
         role="presentation"
       >
@@ -233,25 +283,6 @@ export default function Experience() {
           <button type="button" onClick={() => setPanel(null)} className="self-end text-[12px] uppercase tracking-[0.1em] text-[#999] hover:text-white">
             Close ✕
           </button>
-          {panel === 'about' && (
-            <div>
-              <p className="text-[12px] uppercase text-[#999]">About</p>
-              <h2 className="mt-4 text-[clamp(2.6rem,5vw,4.4rem)] font-medium uppercase leading-[0.9] tracking-[-0.04em]">{about.title}</h2>
-              <p className="mt-3 text-[18px] text-[#bbb]">{about.intro}</p>
-              <div className="mt-10 max-w-[520px] space-y-4 text-[15px] leading-relaxed">
-                {about.body.map((b) => (
-                  <p key={b}>{b}</p>
-                ))}
-              </div>
-              <ul className="mt-10 flex flex-wrap gap-2">
-                {about.focus.map((f) => (
-                  <li key={f} className="rounded-full border border-white/20 px-4 py-1.5 text-[12px] uppercase">
-                    {f}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
           {panel === 'contact' && (
             <div>
               <p className="text-[12px] uppercase text-[#999]">Contact</p>
@@ -275,6 +306,8 @@ export default function Experience() {
           </p>
         </section>
       </div>
+
+      <AboutScreen visible={view === 'about' && !intro} />
 
       {intro && <Intro onDone={finishIntro} />}
     </main>

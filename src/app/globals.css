@@ -26,3 +26,8 @@ body {
 @keyframes stepB { 0% { visibility: hidden; } 50% { visibility: visible; } }
 .girl-walk { animation: bob 0.25s ease-in-out infinite alternate; }
 @keyframes bob { to { transform: translateY(-4px); } }
+
+.font-display { font-family: var(--font-display), "Barlow Condensed", sans-serif; letter-spacing: -0.005em; }
+
+.eq { height: 30%; animation: eq 0.8s ease-in-out infinite alternate; }
+@keyframes eq { to { height: 100%; } }
