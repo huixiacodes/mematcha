@@ -3,7 +3,8 @@
 /* eslint-disable @next/next/no-img-element */
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
-import { aboutScreen } from '@/data/content';
+import { aboutScreen, headTopics } from '@/data/content';
+import TopicCard from './TopicCard';
 import { HEAD_ITEMS, HEAD_OPEN } from './headItems';
 
 /**
@@ -19,6 +20,7 @@ export default function HeadStage({ active }: { active: boolean }) {
   const closed = useRef<HTMLImageElement>(null);
   const [open, setOpen] = useState(false);
   const [hover, setHover] = useState(false);
+  const [topicKey, setTopicKey] = useState<string | null>(null);
   const floats = useRef<gsap.core.Tween[]>([]);
 
   // lean toward the cursor
@@ -39,6 +41,7 @@ export default function HeadStage({ active }: { active: boolean }) {
   // reset when leaving the About screen
   useEffect(() => {
     if (!active && open) setOpen(false); // eslint-disable-line react-hooks/set-state-in-effect
+    if (!open) setTopicKey(null);
   }, [active, open]);
 
   // open / close choreography
@@ -140,18 +143,26 @@ export default function HeadStage({ active }: { active: boolean }) {
         >
           <img src={HEAD_OPEN.src} alt="" className="w-full select-none" draggable={false} />
         </button>
-        {HEAD_ITEMS.map((it, i) => (
+        {HEAD_ITEMS.map((it, i) => {
+          const key = it.src.split('/').pop()!.replace('.webp', '');
+          const topic = headTopics[key];
+          return (
           <img
             key={it.src}
             data-i={i}
             src={it.src}
-            alt=""
+            alt={topic ? topic.title : ''}
+            title={topic ? topic.title : undefined}
             draggable={false}
-            onClick={(e) => jump(e.currentTarget)}
-            className="hs-item invisible absolute cursor-pointer select-none opacity-0"
+            onClick={(e) => {
+              jump(e.currentTarget);
+              if (topic) setTopicKey(key);
+            }}
+            className={`hs-item invisible absolute cursor-pointer select-none opacity-0 ${topic ? 'hover:drop-shadow-[0_6px_10px_rgba(122,60,255,0.35)]' : ''}`}
             style={{ left: `${it.x}%`, top: `${it.y}%`, width: `${it.w}%` }}
           />
-        ))}
+          );
+        })}
       </div>
 
       {/* speech bubble on hover */}
@@ -163,6 +174,7 @@ export default function HeadStage({ active }: { active: boolean }) {
         <p className="font-display w-max max-w-[300px] text-[clamp(1.3rem,2.1vw,2rem)] uppercase leading-[1.08] text-[#ececec]">{aboutScreen.bubble}</p>
         <span className="absolute -right-3 top-1/2 h-0 w-0 -translate-y-1/2 border-y-[12px] border-l-[14px] border-y-transparent border-l-[#111]" />
       </div>
+      <TopicCard topic={topicKey ? headTopics[topicKey] : null} fallbackImage={topicKey ? `/art/${topicKey}.webp` : undefined} onClose={() => setTopicKey(null)} />
       <p className={`absolute left-1/2 top-[30%] -translate-x-1/2 whitespace-nowrap text-[11px] uppercase tracking-[0.12em] text-[#777] transition-opacity duration-500 ${open ? 'opacity-0' : 'opacity-100'}`}>
         Click my head
       </p>

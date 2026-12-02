@@ -40,6 +40,85 @@ export const aboutScreen = {
     "Passionate about AI, product design and creating meaningful digital experiences — building with creativity, curiosity and care.",
 };
 
+// Cards that pop up when you click an object inside your head.
+// key = the item file in /public/art (item-01 = headphones, etc.).
+// TODO: replace the text with your own, and set image: "/about/matcha.jpg" (put photos in /public/about).
+export type HeadTopic = { title: string; emoji: string; image?: string; text: string[]; signature: string };
+export const headTopics: Record<string, HeadTopic> = {
+  "item-08": {
+    title: "Matcha",
+    emoji: "🍵",
+    text: [
+      "Oh, you want to know about her? I'm basically her co-pilot. Iced, oat milk, a little sweet — she orders me before she even opens her laptop.",
+      "Exam week? Me. Debugging at 2am? Me. She says she codes better with me around. I'm not saying I'm the reason her models converge... but I'm not NOT saying it.",
+    ],
+    signature: "-The iced matcha sweating on her desk",
+  },
+  "item-10": {
+    title: "Tennis",
+    emoji: "🎾",
+    text: [
+      "Weekends are ours. She shows up with big energy and an even bigger forehand. The backhand? We're working on it.",
+      "She says tennis is where she switches her brain off. I've seen her analyse her own serve stats though, so... not entirely off.",
+    ],
+    signature: "-Her racket, slightly overworked",
+  },
+  "item-01": {
+    title: "Music",
+    emoji: "🎧",
+    text: [
+      "I'm on her head more than her hair ties. Laufey for studying, Olivia Rodrigo for the drive, keshi when it's raining.",
+      "Spotify Wrapped every year is a little embarrassing for both of us. 24/7 isn't a joke.",
+    ],
+    signature: "-The headphones that never get a break",
+  },
+  "item-07": {
+    title: "Photography",
+    emoji: "📷",
+    text: [
+      "Cafés, sunsets, perfectly plated pastries — if it looks good, she'll stop and frame it.",
+      "Half her camera roll is food. The other half is screenshots of nice websites. Very balanced.",
+    ],
+    signature: "-Her camera (and her camera roll)",
+  },
+  "item-17": {
+    title: "Pastry",
+    emoji: "🥐",
+    text: [
+      "She will cross the city for a good croissant. Flaky, buttery, the shatter when you bite — she has standards.",
+      "Her dream side quest? A full pastry map of Kuala Lumpur. She's already started the spreadsheet.",
+    ],
+    signature: "-A very judged croissant",
+  },
+  "item-15": {
+    title: "Building",
+    emoji: "💻",
+    text: [
+      "This is where the magic (and the bugs) happen. Python notebooks, Next.js sites, models training in the background.",
+      "She loves the moment an idea turns into something people can actually click. That's her favourite feeling.",
+    ],
+    signature: "-Her laptop, running 37 tabs",
+  },
+  "item-16": {
+    title: "Travel",
+    emoji: "✈️",
+    text: [
+      "Window seat, always. She plans trips around cafés and design shops, then gets lost on purpose.",
+      "Every new city gives her new ideas. She says travel is research. We let her believe that.",
+    ],
+    signature: "-Her boarding pass collection",
+  },
+  "item-02": {
+    title: "Books",
+    emoji: "📚",
+    text: [
+      "Design books, ML papers, and the occasional novel she swears she'll finish this month.",
+      "She highlights everything. Every. Thing.",
+    ],
+    signature: "-The stack on her bedside table",
+  },
+};
+
 export const about = {
   title: "Creative Tech Builder",
   intro: "specialized in AI, product design and data science.",
