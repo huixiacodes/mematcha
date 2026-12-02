@@ -26,26 +26,27 @@ export default function Intro({ onDone }: { onDone: () => void }) {
       const girl = root.current!.querySelector<HTMLElement>('.in-girl')!;
       const gw = girl.getBoundingClientRect().width;
 
-      // she stays planted on the panel (no walking bob): her body pivots around her hands,
-      // starting upright, sinking into a deep lunge while straining, then easing back up
-      gsap.set('.in-girl-img', { transformOrigin: '96% 12%', rotate: -9 });
-      const strain = gsap.to('.in-girl-img', { x: 1.5, duration: 0.06, ease: 'none', yoyo: true, repeat: -1, paused: true });
+      // flip-book of 7 drawn poses (like the reference's frame animation)
+      const frames = gsap.utils.toArray<HTMLElement>('.in-frame');
+      const show = (n: number) => frames.forEach((f, i) => (f.style.visibility = i === n - 1 ? 'visible' : 'hidden'));
+      show(1);
+      const strain = gsap.to('.in-frames', { x: 1.5, duration: 0.06, ease: 'none', yoyo: true, repeat: -1, paused: true });
+
+      // pose order + timing: lean in, sink, deepest push, strain (4↔5), rise, final shove
+      const seq: [number, number][] = [
+        [1, 0.5], [2, 0.85], [3, 1.15], [4, 1.45], [5, 1.75], [4, 2.0], [5, 2.25], [4, 2.5], [5, 2.75], [6, 3.0], [7, 3.25],
+      ];
 
       const tl = gsap.timeline({ onComplete: onDone });
-      tl.set('.in-black', { x: 0 })
-        .set(girl, { x: 0 })
-        // slide in already pushing, lean into it
-        .to('.in-girl-img', { rotate: 0, duration: 0.6, ease: 'power2.out' }, 0.5)
-        .call(() => strain.play(), [], 0.8)
-        // the big push: panel + girl travel together, she sinks into a deep lunge
-        .to('.in-black', { x: vw * 0.82, duration: 2.4, ease: 'power1.inOut' }, 0.7)
-        .to(girl, { x: vw * 0.82, duration: 2.4, ease: 'power1.inOut' }, 0.7)
-        .to('.in-girl-img', { rotate: 7, duration: 1.1, ease: 'sine.inOut' }, 0.9)
-        .to('.in-girl-img', { rotate: 2, duration: 1.0, ease: 'sine.inOut' }, 2.0)
-        // last shove: straighten up and push the panel (and herself) off-screen
-        .to('.in-girl-img', { rotate: -8, duration: 0.4, ease: 'power2.out' }, 3.1)
-        .to(['.in-black', girl], { x: vw + gw + 60, duration: 0.7, ease: 'power2.in' }, 3.25)
-        .call(() => strain.pause(), [], '>')
+      tl.set('.in-black', { x: 0 }).set(girl, { x: 0 });
+      seq.forEach(([n, t]) => tl.call(() => show(n), [], t));
+      tl.call(() => strain.play(), [], 1.4)
+        .call(() => strain.pause(), [], 3.0)
+        // the push: panel + girl travel together
+        .to('.in-black', { x: vw * 0.82, duration: 2.6, ease: 'power1.inOut' }, 0.6)
+        .to(girl, { x: vw * 0.82, duration: 2.6, ease: 'power1.inOut' }, 0.6)
+        // final shove: both slide off-screen together
+        .to(['.in-black', girl], { x: vw + gw + 60, duration: 0.6, ease: 'power2.in' }, 3.3)
         .to('.in-white', { yPercent: 100, duration: 0.9, ease: 'power3.inOut' }, '>0.9')
         .to('.in-name', { yPercent: -30, opacity: 0, duration: 0.6, ease: 'power2.in' }, '<');
     },
@@ -66,9 +67,13 @@ export default function Intro({ onDone }: { onDone: () => void }) {
       {/* the black panel she pushes away */}
       <div className="in-black absolute inset-0 bg-[#0b0b0b]" />
       {/* Evelyn: her hands sit on the black panel's left edge */}
-      <div className="in-girl absolute bottom-[4vh] right-full aspect-[839/1047] h-[66vh]">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/art/girl-push.webp" alt="" className="in-girl-img h-full w-full origin-bottom select-none" draggable={false} />
+      <div className="in-girl absolute bottom-[3vh] right-full aspect-[978/798] h-[70vh]">
+        <div className="in-frames relative h-full w-full">
+          {[1, 2, 3, 4, 5, 6, 7].map((n) => (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img key={n} src={`/art/push-${n}.webp`} alt="" className="in-frame invisible absolute inset-0 h-full w-full select-none" draggable={false} />
+          ))}
+        </div>
       </div>
       <p className="absolute bottom-6 right-6 z-10 text-[11px] uppercase tracking-[0.1em] text-[#888] mix-blend-difference">Click to skip</p>
     </div>
