@@ -1,68 +1,83 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { scroll } from './scroll';
 import { profile } from '@/data/content';
 
-const ACCENT = '#7a3cff';
+const H = 176; // height of the box
+const LOGO_W = 72; // front face: vertical logo + copyright
+const CARD_W = 68; // side face: sketched ID card
 
 /**
- * Top-left logo + sketched ID card. While you scroll, the card turns in 3D
- * (by scroll speed) and the whole rail tints purple, then settles back.
+ * Top-left 3D box. At rest the logo face shows; when you scroll the box rotates
+ * a quarter turn (like a cube) to bring the sketched card face to the front,
+ * then turns back to the logo shortly after you stop.
  */
 export default function RailCard() {
-  const rail = useRef<HTMLDivElement>(null);
-  const card = useRef<HTMLDivElement>(null);
+  const box = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let target = 0;
+    let k = 0;
+    let idle: number | undefined;
     let raf = 0;
-    let last = scroll.current;
-    let impulse = 0; // extra kick from wheel on screens without the ribbon
-    let turn = 0;
-    let tint = 0;
-    const onWheel = (e: WheelEvent) => (impulse += Math.max(-1, Math.min(1, e.deltaY * 0.004)));
-    window.addEventListener('wheel', onWheel, { passive: true });
+    const kick = () => {
+      target = 1;
+      window.clearTimeout(idle);
+      idle = window.setTimeout(() => (target = 0), 900);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (['ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight', 'PageDown', 'PageUp'].includes(e.key)) kick();
+    };
+    window.addEventListener('wheel', kick, { passive: true });
+    window.addEventListener('touchmove', kick, { passive: true });
+    window.addEventListener('keydown', onKey);
     const tick = () => {
-      const v = scroll.current - last + impulse * 0.12;
-      last = scroll.current;
-      impulse *= 0.85;
-      turn += (Math.max(-1, Math.min(1, v * 9)) * 70 - turn) * 0.12;
-      tint += (Math.min(1, Math.abs(v) * 14) - tint) * 0.1;
-      if (card.current) card.current.style.transform = `perspective(500px) rotateY(${turn.toFixed(2)}deg)`;
-      rail.current?.style.setProperty('--tint', tint.toFixed(3));
+      k += (target - k) * (reduce ? 1 : 0.14);
+      if (box.current) box.current.style.transform = `translateZ(${-CARD_W / 2}px) rotateY(${(-90 * k).toFixed(2)}deg)`;
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
     return () => {
       cancelAnimationFrame(raf);
-      window.removeEventListener('wheel', onWheel);
+      window.clearTimeout(idle);
+      window.removeEventListener('wheel', kick);
+      window.removeEventListener('touchmove', kick);
+      window.removeEventListener('keydown', onKey);
     };
   }, []);
 
   return (
-    <div
-      ref={rail}
-      className="absolute left-4 top-5 z-30 flex gap-2 md:left-5"
-      style={{ color: `color-mix(in srgb, ${ACCENT} calc(var(--tint, 0) * 100%), #111)` }}
-    >
-      <p className="text-[26px] font-semibold leading-none tracking-[-0.03em] [writing-mode:vertical-rl] rotate-180">
-        {profile.short}
-        <sup className="text-[11px]">©</sup>
-      </p>
-      <div className="flex gap-1 text-[10px] leading-none [writing-mode:vertical-rl] rotate-180">
-        <span>copyright 2026</span>
-        <span className="opacity-70">
-          {profile.city.toLowerCase()}, {profile.country}
-        </span>
-        <span className="mt-auto opacity-70">{profile.dial}</span>
-      </div>
-      <div ref={card} className="relative ml-1 hidden w-[66px] self-start border-[1.5px] border-current bg-[#ececec] [transform-style:preserve-3d] sm:block">
-        <p className="border-b-[1.5px] border-current px-1 py-[3px] text-center text-[11px] font-medium leading-none tracking-[0.02em]">EVELYN</p>
-        <div className="relative h-[124px] overflow-hidden">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/art/card.webp" alt={profile.name} className="absolute inset-0 h-full w-full object-cover object-top" draggable={false} />
-          {/* purple wash while scrolling (black lines → purple, white stays white) */}
-          <span className="pointer-events-none absolute inset-0 mix-blend-screen" style={{ background: ACCENT, opacity: 'var(--tint, 0)' }} />
+    <div className="absolute left-4 top-5 z-30 md:left-5" style={{ width: LOGO_W, height: H, perspective: 700 }}>
+      <div ref={box} className="relative h-full w-full [transform-style:preserve-3d]">
+        {/* front face — logo */}
+        <div
+          className="absolute inset-y-0 left-0 flex gap-1.5 bg-[#ececec] [backface-visibility:hidden]"
+          style={{ width: LOGO_W, transform: `translateZ(${CARD_W / 2}px)` }}
+        >
+          <p className="text-[26px] font-semibold leading-none tracking-[-0.03em] [writing-mode:vertical-rl] rotate-180">
+            {profile.short}
+            <sup className="text-[11px]">©</sup>
+          </p>
+          <div className="flex gap-1 text-[10px] leading-none [writing-mode:vertical-rl] rotate-180">
+            <span>copyright 2026</span>
+            <span className="opacity-70">
+              {profile.city.toLowerCase()}, {profile.country}
+            </span>
+            <span className="mt-auto opacity-70">{profile.dial}</span>
+          </div>
+        </div>
+
+        {/* right face — sketched ID card */}
+        <div
+          className="absolute inset-y-0 flex flex-col border-[1.5px] border-[#111] bg-[#ececec] [backface-visibility:hidden]"
+          style={{ width: CARD_W, left: (LOGO_W - CARD_W) / 2, transform: `rotateY(90deg) translateZ(${LOGO_W / 2}px)` }}
+        >
+          <p className="border-b-[1.5px] border-[#111] px-1 py-[4px] text-center text-[11px] font-medium leading-none tracking-[0.02em]">EVELYN</p>
+          <div className="relative flex-1 overflow-hidden">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/art/card.webp" alt={profile.name} className="absolute inset-0 h-full w-full object-cover object-top" draggable={false} />
+          </div>
         </div>
       </div>
     </div>
