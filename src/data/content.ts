@@ -98,14 +98,14 @@ export const headTopics: Record<string, HeadTopic> = {
   },
   "item-15": {
     title: "Building",
-    image: "/about/building.webp",
-    credit: "Photo: @rora_babymonsters",
     emoji: "💻",
+    image: "/about/building.webp",
+    credit: "Dream desk ✨ (one day)",
     text: [
-      "This is where the magic (and the bugs) happen. Python notebooks, Next.js sites, models training in the background.",
-      "She loves the moment an idea turns into something people can actually click. That's her favourite feeling.",
+      "This is where the magic (and the bugs) happen. Python notebooks, Next.js sites, models training quietly in the background.",
+      "Right now it's a laptop, a matcha and too many tabs. But she's manifesting this exact desk — fireplace, flowers and all.",
     ],
-    signature: "-Her laptop, running 37 tabs",
+    signature: "-Her laptop, running 37 tabs and dreaming big",
   },
   "item-16": {
     title: "Travel",
