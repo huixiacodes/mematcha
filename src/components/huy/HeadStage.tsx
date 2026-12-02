@@ -164,7 +164,7 @@ export default function HeadStage({ active }: { active: boolean }) {
   };
 
   return (
-    <div ref={root} className="absolute bottom-0 left-1/2 aspect-[1024/1536] h-[min(88vh,960px)] -translate-x-1/2 md:left-[41%]">
+    <div ref={root} className="absolute bottom-0 left-1/2 aspect-[1024/1536] h-[min(56vh,130vw)] -translate-x-1/2 md:left-[35%] md:h-[min(80vh,960px)] lg:left-[41%] lg:h-[min(88vh,960px)]">
       <div className="hs-lean absolute inset-0 origin-bottom">
         {/* closed head */}
         <button

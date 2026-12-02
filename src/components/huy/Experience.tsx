@@ -295,7 +295,7 @@ export default function Experience() {
       </div>
 
       {/* ── project list (right) ───────────────────────────────── */}
-      <div className="pointer-events-none absolute right-[8%] top-0 z-10 hidden h-full w-[300px] md:block">
+      <div className="pointer-events-none absolute right-[8%] top-0 z-10 hidden h-full w-[300px] lg:block">
         <ul className="pointer-events-auto transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)]" style={{ transform: `translateY(calc(50vh - ${(active + 0.5) * ITEM}px))` }}>
           {projects.map((proj, i) => (
             <li key={proj.name} style={{ height: ITEM }} className={`flex flex-col items-center justify-center text-center transition-opacity duration-700 ${i === active ? 'opacity-100' : 'opacity-25'}`}>
@@ -314,6 +314,13 @@ export default function Experience() {
         {p.swatches.map((c, i) => (
           <span key={i} className="h-3.5 w-3.5 border border-black/10" style={{ background: c }} />
         ))}
+      </div>
+
+      {/* ── active project caption (phones & tablets) ─────────── */}
+      <div className="pointer-events-none absolute inset-x-5 bottom-[clamp(7rem,15vh,9rem)] z-20 rounded-xl bg-[#ececec]/85 p-3 backdrop-blur-sm lg:hidden">
+        <p className="text-[11px] text-[#666]">{p.category}</p>
+        <p className="mt-0.5 text-[20px] font-medium uppercase leading-tight tracking-[-0.01em]">{p.name}</p>
+        <p className="mt-1.5 max-w-[420px] text-[12px] leading-snug text-[#333]">{p.description}</p>
       </div>
 
       {/* ── counter + footer ──────────────────────────────────── */}

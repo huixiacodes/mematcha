@@ -83,7 +83,7 @@ export default function Intro({ onDone }: { onDone: () => void }) {
       {/* the black panel she pushes away */}
       <div className="in-black absolute inset-0 bg-[#0b0b0b]" />
       {/* Evelyn: her hands sit on the black panel's left edge */}
-      <div className="in-girl absolute bottom-[3vh] right-full aspect-[1200/948] h-[72vh]">
+      <div className="in-girl absolute bottom-[3vh] right-full aspect-[1200/948] h-[min(72vh,62vw)]">
         <div className="in-frames relative h-full w-full">
           {FRAMES.map((n) => (
             // eslint-disable-next-line @next/next/no-img-element

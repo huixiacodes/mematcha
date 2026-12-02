@@ -40,8 +40,11 @@ export default function AboutScreen({ visible, ready }: { visible: boolean; read
       <HeadStage active={visible} />
 
       {/* personal facts · and · statement — one column on the right */}
-      <div className="font-display absolute bottom-6 right-6 top-[64px] z-10 flex w-[min(600px,37vw)] flex-col justify-between text-[clamp(1.2rem,2.25vw,2.3rem)] uppercase leading-[1.06] max-md:left-6 max-md:top-auto max-md:w-auto" style={{ color: ACCENT }}>
-        <ul className="hidden md:block">
+      <div
+        className="font-display absolute bottom-6 right-6 top-[64px] z-10 flex w-[min(600px,37vw)] flex-col justify-between text-[clamp(1.2rem,2.25vw,2.3rem)] uppercase leading-[1.06] max-md:bottom-auto max-md:left-[96px] max-md:right-5 max-md:top-[84px] max-md:w-auto max-md:justify-start max-md:gap-3 max-md:text-[15px] max-md:leading-[1.12]"
+        style={{ color: ACCENT }}
+      >
+        <ul>
           {aboutScreen.facts.map((f) => (
             <li key={f} className="overflow-hidden">
               <span className="ab-line block">{f}</span>
@@ -51,7 +54,7 @@ export default function AboutScreen({ visible, ready }: { visible: boolean; read
         <p className="hidden overflow-hidden md:block">
           <span className="ab-line block">{aboutScreen.and}</span>
         </p>
-        <p className="max-md:text-[1.5rem]">{aboutScreen.statement}</p>
+        <p className="max-md:normal-case max-md:text-[13px] max-md:leading-snug max-md:text-[#5a3bd0]">{aboutScreen.statement}</p>
       </div>
 
       <p className="absolute bottom-6 left-5 z-10 hidden text-[11px] text-[#666] md:block">Scroll to see work ↓</p>

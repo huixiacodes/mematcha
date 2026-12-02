@@ -114,7 +114,7 @@ function Cards({ projects, onActive }: { projects: Project[]; onActive: (i: numb
     scroll.current += (scroll.target - scroll.current) * k;
     const cur = scroll.current;
     const base = Math.floor(cur);
-    const scale = size.width < 700 ? 0.62 : size.width < 1100 ? 0.82 : 1;
+    const scale = size.width < 700 ? 0.56 : size.width < 1100 ? 0.78 : 1;
     for (let s = 0; s < SLOTS; s++) {
       const slot = base + s - 5;
       const t = slot - cur;
@@ -138,7 +138,7 @@ function Cards({ projects, onActive }: { projects: Project[]; onActive: (i: numb
   });
 
   return (
-    <group position={[size.width < 700 ? 0.4 : 0, 0, 0]}>
+    <group position={[size.width < 700 ? 0.35 : 0, size.width < 1024 && size.height > size.width ? 0.85 : 0, 0]}>
       {materials.map((m, s) => (
         <mesh
           key={s}
