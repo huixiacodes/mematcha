@@ -26,29 +26,35 @@ export default function Intro({ onDone }: { onDone: () => void }) {
       const girl = root.current!.querySelector<HTMLElement>('.in-girl')!;
       const gw = girl.getBoundingClientRect().width;
 
-      // flip-book of 7 drawn poses (like the reference's frame animation)
-      const frames = gsap.utils.toArray<HTMLElement>('.in-frame');
+      // flip-book of 7 drawn poses, timed to the reference's three phases:
+      // push (fast) → stall & strain (barely moving) → final burst off-screen
+      const frames = gsap.utils.toArray<HTMLImageElement>('.in-frame');
       const show = (n: number) => frames.forEach((f, i) => (f.style.visibility = i === n - 1 ? 'visible' : 'hidden'));
       show(1);
-      const strain = gsap.to('.in-frames', { x: 1.5, duration: 0.06, ease: 'none', yoyo: true, repeat: -1, paused: true });
 
-      // pose order + timing: lean in, sink, deepest push, strain (4↔5), rise, final shove
-      const seq: [number, number][] = [
-        [1, 0.5], [2, 0.85], [3, 1.15], [4, 1.45], [5, 1.75], [4, 2.0], [5, 2.25], [4, 2.5], [5, 2.75], [6, 3.0], [7, 3.25],
-      ];
+      const P1 = 1.25; // push
+      const P2 = 0.85; // stall / strain
+      const P3 = 0.75; // final burst
+      const T0 = 0.45;
+      const tl = gsap.timeline({ paused: true, onComplete: onDone });
+      tl.set(['.in-black', girl], { x: 0 })
+        // phase 1: strong push to ~60%
+        .to(['.in-black', girl], { x: vw * 0.6, duration: P1, ease: 'power2.out' }, T0)
+        // phase 2: stall, inching forward while straining
+        .to(['.in-black', girl], { x: vw * 0.64, duration: P2, ease: 'sine.inOut' }, T0 + P1)
+        // phase 3: final burst, both slide off-screen
+        .to(['.in-black', girl], { x: vw + gw + 60, duration: P3, ease: 'power3.in' }, T0 + P1 + P2);
 
-      const tl = gsap.timeline({ onComplete: onDone });
-      tl.set('.in-black', { x: 0 }).set(girl, { x: 0 });
-      seq.forEach(([n, t]) => tl.call(() => show(n), [], t));
-      tl.call(() => strain.play(), [], 1.4)
-        .call(() => strain.pause(), [], 3.0)
-        // the push: panel + girl travel together
-        .to('.in-black', { x: vw * 0.82, duration: 2.6, ease: 'power1.inOut' }, 0.6)
-        .to(girl, { x: vw * 0.82, duration: 2.6, ease: 'power1.inOut' }, 0.6)
-        // final shove: both slide off-screen together
-        .to(['.in-black', girl], { x: vw + gw + 60, duration: 0.6, ease: 'power2.in' }, 3.3)
-        .to('.in-white', { yPercent: 100, duration: 0.9, ease: 'power3.inOut' }, '>0.9')
+      // poses on an even beat per phase
+      const beats: [number, number][] = [];
+      [1, 2, 3, 4].forEach((n, i) => beats.push([n, T0 + (i * P1) / 4]));
+      [5, 4, 5, 4].forEach((n, i) => beats.push([n, T0 + P1 + (i * P2) / 4]));
+      [6, 7].forEach((n, i) => beats.push([n, T0 + P1 + P2 + (i * P3) / 3]));
+      beats.forEach(([n, t]) => tl.call(() => show(n), [], t));
+      tl
+        .to('.in-white', { yPercent: 100, duration: 0.9, ease: 'power3.inOut' }, T0 + P1 + P2 + P3 + 0.8)
         .to('.in-name', { yPercent: -30, opacity: 0, duration: 0.6, ease: 'power2.in' }, '<');
+      Promise.all(frames.map((f) => (f.decode ? f.decode().catch(() => {}) : Promise.resolve()))).then(() => tl.play());
     },
     { scope: root }
   );

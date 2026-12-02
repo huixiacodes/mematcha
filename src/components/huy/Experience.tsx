@@ -21,6 +21,13 @@ export default function Experience() {
   const n = projects.length;
   const [active, setActive] = useState(0);
   const [intro, setIntro] = useState(true);
+  const [introRun, setIntroRun] = useState(0);
+  const replayIntro = () => {
+    setPanel(null);
+    setView('about');
+    setIntroRun((n) => n + 1);
+    setIntro(true);
+  };
   const [panel, setPanel] = useState<Panel>(null);
   const [view, setView] = useState<View>('about');
   const spun = useRef(false);
@@ -161,7 +168,9 @@ export default function Experience() {
 
       {/* ── menu ───────────────────────────────────────────────── */}
       <nav className="absolute left-[200px] top-5 z-30 hidden md:block">
-        <p className="text-[12px] text-[#555]">Menu</p>
+        <button type="button" onClick={replayIntro} title="Replay intro" className="text-[12px] text-[#555] hover:text-[#111]">
+          Menu
+        </button>
         <ul className="mt-8 text-[22px] font-medium uppercase leading-[0.95] tracking-[-0.02em]">
           {(
             [
@@ -368,7 +377,7 @@ export default function Experience() {
 
       <AboutScreen visible={view === 'about'} ready={!intro} />
 
-      {intro && <Intro onDone={finishIntro} />}
+      {intro && <Intro key={introRun} onDone={finishIntro} />}
     </main>
   );
 }
