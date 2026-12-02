@@ -16,8 +16,9 @@ export const profile = {
   // song for the "Audio" toggle — put an mp3 in /public (e.g. "/song.mp3") and set it here
   audio: "",
   links: [
-    { label: "LinkedIn", href: "https://www.linkedin.com/" }, // TODO
-    { label: "GitHub", href: "https://github.com/" }, // TODO
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/huixia-ooi" },
+    { label: "GitHub", href: "https://github.com/huixiacodes" },
+    { label: "Xiaohongshu", href: "https://xhslink.cn/m/27QgarQLohM" },
   ],
 };
 
