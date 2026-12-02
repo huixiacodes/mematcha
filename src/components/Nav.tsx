@@ -1,74 +1,43 @@
-"use client";
+'use client';
 
-import { useEffect, useState } from "react";
-import { profile } from "@/data/content";
+import StaggeredMenu from './rb/StaggeredMenu';
+import GooeyNav from './rb/GooeyNav';
+import { profile } from '@/data/content';
 
-const links = [
-  { href: "#about", label: "About" },
-  { href: "#toolkit", label: "Toolkit" },
-  { href: "#projects", label: "Work" },
-  { href: "#experience", label: "Journey" },
-  { href: "#contact", label: "Contact" },
+const items = [
+  { label: 'Home', href: '#top' },
+  { label: 'About', href: '#about' },
+  { label: 'Work', href: '#work' },
+  { label: 'Contact', href: '#contact' },
 ];
 
-/** Thin translucent bar, like apple.com's global nav. */
 export default function Nav() {
-  const [open, setOpen] = useState(false);
-  const [solid, setSolid] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setSolid(window.scrollY > window.innerHeight * 0.6);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-500 ${
-        solid || open ? "material border-b border-white/10 text-white" : "bg-transparent text-white"
-      }`}
-    >
-      <nav className="mx-auto flex h-12 max-w-5xl items-center justify-between px-6 text-[13px]">
-        <a href="#top" className="font-semibold tracking-tight">
-          {profile.name}
-        </a>
-        <ul className="hidden items-center gap-8 md:flex">
-          {links.map((l) => (
-            <li key={l.href}>
-              <a href={l.href} className="opacity-80 transition hover:opacity-100">
-                {l.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-        <a
-          href={profile.resumeUrl}
-          className={`hidden rounded-full px-3.5 py-1 text-xs font-medium transition md:inline-block ${
-            solid ? "bg-white text-ink hover:bg-white/90" : "bg-white/20 text-white hover:bg-white/30"
-          }`}
-        >
-          Résumé
-        </a>
-        <button
-          aria-label="Toggle menu"
-          aria-expanded={open}
-          onClick={() => setOpen((o) => !o)}
-          className="flex h-8 w-8 flex-col items-center justify-center gap-[5px] md:hidden"
-        >
-          <span className={`h-px w-4 bg-current transition ${open ? "translate-y-[3px] rotate-45" : ""}`} />
-          <span className={`h-px w-4 bg-current transition ${open ? "-translate-y-[3px] -rotate-45" : ""}`} />
-        </button>
-      </nav>
-      {open && (
-        <div className="mx-auto max-w-5xl px-6 pb-6 md:hidden">
-          {links.map((l) => (
-            <a key={l.href} href={l.href} onClick={() => setOpen(false)} className="block border-b border-white/10 py-3 text-lg font-semibold">
-              {l.label}
+    <>
+      {/* StaggeredMenu: wordmark left, "Menu" toggle right, full staggered panel */}
+      <div className="pointer-events-none fixed inset-0 z-50">
+        <StaggeredMenu
+          isFixed
+          position="right"
+          logo={
+            <a href="#top" className="text-[13px] font-semibold uppercase tracking-[0.04em] text-[#2a1d3a]">
+              {profile.firstName}.
             </a>
-          ))}
-        </div>
-      )}
-    </header>
+          }
+          items={items.map((i) => ({ label: i.label, ariaLabel: `Go to ${i.label}`, link: i.href }))}
+          socialItems={profile.socials.map((s) => ({ label: s.name, link: s.href }))}
+          colors={['#e6ddf1', '#ffc4d6']}
+          accentColor="#ff5c8a"
+          menuButtonColor="#2a1d3a"
+          openMenuButtonColor="#2a1d3a"
+          displaySocials
+          displayItemNumbering
+        />
+      </div>
+      {/* GooeyNav: quick jump links, top centre (desktop) */}
+      <div className="fixed left-1/2 top-[1.35rem] z-[60] hidden -translate-x-1/2 md:block">
+        <GooeyNav items={items} theme="light" size="sm" colors={['#ff5c8a', '#8a5cff', '#2f6bff', '#ffc4d6']} />
+      </div>
+    </>
   );
 }

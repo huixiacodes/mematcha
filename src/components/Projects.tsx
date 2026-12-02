@@ -1,292 +1,118 @@
-"use client";
+'use client';
 
-import { useEffect, useRef, useState } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
-import { projects, type Project } from "@/data/content";
+import { useEffect, useRef, useState } from 'react';
+import CardSwap, { Card, type CardSwapHandle } from './rb/CardSwap';
+import BorderGlow from './rb/BorderGlow';
+import { projects } from '@/data/content';
 
-gsap.registerPlugin(ScrollTrigger);
-
-
-/* ── Album cover art: each project is a tiny landscape painting ── */
-const HILLS = [
-  ["M0 300 C80 250 160 240 240 262 C300 278 360 250 400 236 L400 400 L0 400Z", "M0 340 C120 310 260 318 400 300 L400 400 L0 400Z"],
-  ["M0 280 C60 230 120 214 200 240 C280 266 340 250 400 226 L400 400 L0 400Z", "M0 330 C140 300 260 330 400 312 L400 400 L0 400Z"],
-  ["M0 260 L60 226 L110 246 L170 200 L230 238 L290 210 L350 240 L400 222 L400 400 L0 400Z", "M0 320 C130 296 270 300 400 330 L400 400 L0 400Z"],
-  ["M0 290 C100 260 200 270 280 250 C330 238 370 244 400 250 L400 400 L0 400Z", "M0 336 C120 320 260 312 400 326 L400 400 L0 400Z"],
-];
-
-function Cover({ p, i, big = false }: { p: Project; i: number; big?: boolean }) {
-  const [sky, glow, hill] = p.colors;
-  const [far, near] = HILLS[i % HILLS.length];
-  const id = `c${i}${big ? "b" : ""}`;
-  return (
-    <div className="cover-art absolute inset-0 overflow-hidden rounded-[inherit] bg-[#f3efe9]">
-      {p.cover ? (
-        <img src={p.cover} alt="" className="absolute inset-0 h-full w-full object-cover" />
-      ) : (
-        <>
-          <svg viewBox="0 0 400 400" className="absolute inset-0 h-full w-full" aria-hidden>
-            <defs>
-              <linearGradient id={`${id}s`} x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stopColor={sky} />
-                <stop offset=".62" stopColor={glow} />
-                <stop offset="1" stopColor={glow} />
-              </linearGradient>
-            </defs>
-            <rect width="400" height="400" fill={`url(#${id}s)`} />
-            <circle cx={i % 2 ? 110 : 290} cy={i === 3 ? 90 : 120} r="70" fill="#fffaf0" opacity=".35" />
-            <circle cx={i % 2 ? 110 : 290} cy={i === 3 ? 90 : 120} r="18" fill="#fbf5e4" />
-            <path d={far} fill={hill} opacity=".55" />
-            <path d={near} fill={hill} />
-            {i === 0 && <g fill="#fbfaf4" opacity=".9">{[40, 90, 150, 210, 260, 320, 360, 120, 300].map((x, k) => <circle key={k} cx={x} cy={350 + (k % 3) * 14} r={2 + (k % 3)} />)}</g>}
-          </svg>
-          <div className="absolute inset-x-[8%] bottom-[8%] text-white">
-            <p className="text-[10px] font-medium uppercase tracking-[0.3em] text-white/85">
-              Vol. {String(i + 1).padStart(2, "0")} — {p.year}
-            </p>
-            <p className={`mt-1 font-semibold leading-[0.95] tracking-[-0.03em] drop-shadow-[0_2px_12px_rgba(40,50,80,0.35)] ${big ? "text-5xl" : "text-4xl"}`}>{p.title}</p>
-          </div>
-        </>
-      )}
-      {/* grain + sheen */}
-      <div className="pointer-events-none absolute inset-0 opacity-[0.25] mix-blend-multiply [background-image:url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22120%22 height=%22120%22><filter id=%22n%22><feTurbulence baseFrequency=%220.9%22/></filter><rect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23n)%22 opacity=%220.5%22/></svg>')]" />
-      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(115deg,transparent_35%,rgba(255,255,255,0.45)_48%,transparent_60%)] opacity-0 transition-opacity duration-700 group-hover:opacity-100" />
-    </div>
-  );
+// lets the folders in About jump to a card
+export function focusProject(i: number) {
+  document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' });
+  setTimeout(() => window.dispatchEvent(new CustomEvent('focus-project', { detail: i })), 700);
 }
 
-function Vinyl({ p, className = "" }: { p: Project; className?: string }) {
-  return (
-    <div className={`vinyl-disc absolute aspect-square rounded-full ${className}`}>
-      <div
-        className="absolute inset-[33%] flex items-center justify-center rounded-full text-2xl"
-        style={{ background: `linear-gradient(135deg, ${p.colors[0]}, ${p.colors[1]})` }}
-      >
-        <span className="absolute h-2 w-2 rounded-full bg-bg" />
-      </div>
-    </div>
-  );
-}
-
-/* ── One record in the crate ─────────────────────────────────── */
-function Record({ p, i, onOpen }: { p: Project; i: number; onOpen: () => void }) {
-  const root = useRef<HTMLButtonElement>(null);
-
-  const { contextSafe } = useGSAP({ scope: root });
-
-  const enter = contextSafe(() => {
-    gsap.to(".disc-wrap", { xPercent: 42, duration: 0.8, ease: "expo.out" });
-    gsap.to(".vinyl-disc", { rotate: "+=200", duration: 1.6, ease: "power2.out" });
-  });
-  const leave = contextSafe(() => {
-    gsap.to(".disc-wrap", { xPercent: 0, duration: 0.7, ease: "expo.inOut" });
-    gsap.to(".sleeve", { rotateX: 0, rotateY: 0, duration: 0.9, ease: "elastic.out(1,0.5)" });
-  });
-  const move = contextSafe((e: React.PointerEvent) => {
-    const r = (e.currentTarget as HTMLElement).getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width - 0.5;
-    const y = (e.clientY - r.top) / r.height - 0.5;
-    gsap.to(".sleeve", { rotateY: x * 14, rotateX: -y * 14, duration: 0.5, ease: "power3" });
-  });
-
-  return (
-    <button
-      ref={root}
-      onPointerEnter={enter}
-      onPointerLeave={leave}
-      onPointerMove={move}
-      onFocus={enter}
-      onBlur={leave}
-      onClick={onOpen}
-      data-cursor="play ▶"
-      aria-label={`Open ${p.title}`}
-      className="record group relative w-[72vw] shrink-0 snap-center text-left sm:w-[46vw] md:w-[30vw] lg:w-[26vw]"
-      style={{ perspective: "1000px" }}
-    >
-      <div className="relative aspect-square">
-        <div className="disc-wrap absolute inset-[4%]">
-          <Vinyl p={p} className="inset-0" />
-        </div>
-        <div className="sleeve relative h-full w-full rounded-2xl shadow-[0_30px_60px_-20px_rgba(0,0,0,0.6)] [transform-style:preserve-3d]">
-          <Cover p={p} i={i} />
-        </div>
-      </div>
-
-      <div className="mt-5 flex items-start justify-between gap-3 pr-2">
-        <div>
-          <p className="text-lg font-semibold">{p.title}</p>
-          <p className="mt-1 text-sm text-white/55">{p.tags.join(" · ")}</p>
-        </div>
-        <span className="mt-1 rounded-full bg-white/10 px-3 py-1 text-xs font-medium transition group-hover:bg-white group-hover:text-ink">
-          ▶ play
-        </span>
-      </div>
-    </button>
-  );
-}
-
-/* ── Liner notes modal ───────────────────────────────────────── */
-function LinerNotes({ p, i, onClose }: { p: Project; i: number; onClose: () => void }) {
-  const root = useRef<HTMLDivElement>(null);
-
-  useGSAP(
-    () => {
-      gsap.from(".ln-backdrop", { opacity: 0, duration: 0.4 });
-      gsap.from(".ln-panel", { y: 80, scale: 0.92, opacity: 0, duration: 0.9, ease: "expo.out" });
-      gsap.from(".ln-disc", { xPercent: -60, rotate: -180, opacity: 0, duration: 1.4, ease: "expo.out", delay: 0.15 });
-      gsap.from(".ln-item", { y: 20, opacity: 0, stagger: 0.07, duration: 0.7, ease: "expo.out", delay: 0.3 });
-    },
-    { scope: root }
-  );
+export default function Projects() {
+  const swap = useRef<CardSwapHandle>(null);
+  const [active, setActive] = useState(0);
+  const p = projects[active];
 
   useEffect(() => {
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
-    window.addEventListener("keydown", onKey);
-    return () => {
-      document.body.style.overflow = prev;
-      window.removeEventListener("keydown", onKey);
+    const onFocus = (e: Event) => {
+      const n = projects.length;
+      const steps = ((e as CustomEvent<number>).detail - active + n) % n;
+      for (let k = 0; k < steps; k++) setTimeout(() => swap.current?.next(), k * 260);
     };
-  }, [onClose]);
+    window.addEventListener('focus-project', onFocus);
+    return () => window.removeEventListener('focus-project', onFocus);
+  }, [active]);
 
   return (
-    <div ref={root} role="dialog" aria-modal aria-label={`${p.title} details`} className="fixed inset-0 z-[90] flex items-center justify-center p-4">
-      <div className="ln-backdrop absolute inset-0 bg-[rgba(8,10,16,0.6)] backdrop-blur-md" onClick={onClose} />
-      <div className="ln-panel relative grid border border-white/10 bg-[#141823] text-white max-h-[90vh] w-full max-w-4xl gap-8 overflow-y-auto rounded-[2rem] p-5 md:grid-cols-[1fr_1.1fr] md:p-8">
-        <button
-          onClick={onClose}
-          aria-label="Close"
-          className="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-lg hover:bg-white hover:text-ink"
-        >
-          ✕
-        </button>
+    <section id="work" className="relative overflow-hidden bg-[#fafafa] px-6 py-28 md:px-16 md:py-36">
+      <div className="grid items-center gap-16 lg:grid-cols-[0.9fr_1.1fr]">
+        <div className="relative z-10">
+          <p className="text-[11px] uppercase tracking-[0.06em] text-[#737373]">Selected work ({String(projects.length).padStart(2, '0')})</p>
+          <h2 className="mt-4 text-[clamp(2.4rem,5vw,4.4rem)] font-normal leading-[1] tracking-[-0.04em]">
+            Things I&apos;ve
+            <br />
+            grown lately.
+          </h2>
 
-        <div className="relative aspect-square">
-          <div className="ln-disc absolute inset-[6%] translate-x-[9%]">
-            <Vinyl p={p} className="spin-slow inset-0" />
-          </div>
-          <div className="relative h-full w-full rounded-2xl shadow-[0_30px_60px_-20px_rgba(0,0,0,0.6)]">
-            <Cover p={p} i={i} big />
+          <BorderGlow
+            className="mt-10 max-w-md"
+            borderRadius={20}
+            backgroundColor="#ffffff"
+            colors={['#ff5c8a', '#8a5cff', '#2f6bff']}
+            glowColor="300 90 70"
+          >
+            <div className="p-6">
+              <div className="flex items-baseline justify-between text-[11px] uppercase tracking-[0.06em] text-[#737373]">
+                <span>
+                  {String(active + 1).padStart(2, '0')} — {p.tag}
+                </span>
+                <span>{p.year}</span>
+              </div>
+              <p className="mt-3 text-2xl font-medium tracking-[-0.02em]">{p.title}</p>
+              <p className="mt-2 text-[15px] leading-relaxed text-[#525252]">{p.description}</p>
+              <p className="mt-4 text-[11px] uppercase tracking-[0.06em]">{p.stack.join(' · ')}</p>
+              {p.href && (
+                <a href={p.href} className="mt-5 inline-block text-[13px] font-medium underline underline-offset-4">
+                  View project ↗
+                </a>
+              )}
+            </div>
+          </BorderGlow>
+
+          <div className="mt-6 flex gap-2">
+            <button onClick={() => swap.current?.prev()} className="rounded-full border border-black/10 px-4 py-2 text-[12px] hover:bg-black hover:text-white" type="button">
+              ← Prev
+            </button>
+            <button onClick={() => swap.current?.next()} className="rounded-full border border-black/10 px-4 py-2 text-[12px] hover:bg-black hover:text-white" type="button">
+              Next →
+            </button>
           </div>
         </div>
 
-        <div className="relative z-10 flex flex-col md:pl-4">
-          <p className="ln-item text-sm font-semibold text-[#f0c3bd]">Liner notes · Vol. {String(i + 1).padStart(2, "0")}</p>
-          <h3 className="ln-item mt-2 text-4xl font-semibold tracking-tight">{p.title}</h3>
-          <p className="ln-item mt-4 text-white/70">{p.description}</p>
-
-          <p className="ln-item mt-6 text-sm font-semibold text-white/50">Tracklist</p>
-          <ol className="mt-2 divide-y divide-white/10">
-            {p.features.map((f, k) => (
-              <li key={f} className="ln-item flex items-center gap-4 py-2.5">
-                <span className="w-6 text-sm font-medium tabular-nums text-white/45">{k + 1}</span>
-                <span className="flex-1">{f}</span>
-                              </li>
+        <div className="relative h-[460px] md:h-[560px]">
+          <CardSwap
+            ref={swap}
+            theme="light"
+            width={460}
+            height={340}
+            cardDistance={56}
+            verticalDistance={64}
+            delay={4500}
+            pauseOnHover
+            onChange={setActive}
+          >
+            {projects.map((proj, i) => (
+              <Card key={proj.title}>
+                <div className="flex h-full flex-col p-2">
+                  <div className="flex items-center justify-between px-2 py-1.5 text-[12px] font-medium">
+                    <span className="flex items-center gap-2">
+                      <span className="h-2 w-2 rounded-full" style={{ background: proj.color }} />
+                      {proj.title}
+                    </span>
+                    <span className="text-[#a3a3a3]">{String(i + 1).padStart(2, '0')}</span>
+                  </div>
+                  <div
+                    className="relative flex-1 overflow-hidden rounded-[12px]"
+                    style={{ background: `linear-gradient(135deg, ${proj.gradient[0]}, ${proj.gradient[1]})` }}
+                  >
+                    {proj.image ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={proj.image} alt="" className="absolute inset-0 h-full w-full object-cover" draggable={false} />
+                    ) : (
+                      <span className="absolute bottom-4 left-5 text-[64px] font-semibold leading-none tracking-[-0.05em]" style={{ color: proj.color }}>
+                        {proj.tag}
+                      </span>
+                    )}
+                  </div>
+                </div>
+              </Card>
             ))}
-          </ol>
-
-          <ul className="ln-item mt-5 flex flex-wrap gap-2">
-            {p.tags.map((t) => (
-              <li key={t} className="rounded-full bg-white/10 px-3 py-1 text-xs text-white/80">
-                {t}
-              </li>
-            ))}
-          </ul>
-
-          <div className="ln-item mt-auto flex gap-3 pt-6">
-            {p.href && (
-              <a href={p.href} className="rounded-full bg-white px-5 py-2.5 text-sm font-medium text-ink hover:bg-white/90">
-                Live site ↗
-              </a>
-            )}
-            {p.repo && (
-              <a href={p.repo} className="rounded-full bg-white/10 px-5 py-2.5 text-sm hover:bg-white/20">
-                Source code ↗
-              </a>
-            )}
-          </div>
+          </CardSwap>
         </div>
       </div>
-    </div>
-  );
-}
-
-/* ── Section ─────────────────────────────────────────────────── */
-export default function Projects() {
-  const section = useRef<HTMLElement>(null);
-  const track = useRef<HTMLDivElement>(null);
-  const progress = useRef<HTMLDivElement>(null);
-  const [open, setOpen] = useState<number | null>(null);
-
-  useGSAP(
-    () => {
-      gsap.from(".record", {
-        y: 80,
-        opacity: 0,
-        rotate: (k) => (k % 2 ? 4 : -4),
-        stagger: 0.12,
-        duration: 1.2,
-        ease: "expo.out",
-        scrollTrigger: { trigger: section.current, start: "top 70%" },
-      });
-
-      const mm = gsap.matchMedia();
-      mm.add("(min-width: 768px) and (prefers-reduced-motion: no-preference)", () => {
-        const t = track.current!;
-        const distance = () => t.scrollWidth - window.innerWidth;
-        gsap.to(t, {
-          x: () => -distance(),
-          ease: "none",
-          scrollTrigger: {
-            trigger: section.current,
-            start: "top top",
-            end: () => `+=${distance() + window.innerHeight * 0.3}`,
-            pin: true,
-            scrub: 0.6,
-            invalidateOnRefresh: true,
-            onUpdate: (self) => {
-              gsap.set(progress.current, { scaleX: self.progress });
-            },
-          },
-        });
-      });
-      return () => mm.revert();
-    },
-    { scope: section }
-  );
-
-  return (
-    <section id="projects" ref={section} className="relative overflow-hidden py-24 md:flex md:h-screen md:flex-col md:justify-center md:py-0">
-
-      <div className="relative mx-auto mb-12 flex w-full max-w-6xl items-end justify-between gap-6 px-6">
-        <div>
-          <p className="text-sm font-semibold text-[#f0c3bd]">Work</p>
-          <h2 className="mt-2 text-4xl font-semibold tracking-[-0.03em] md:text-6xl">Selected projects.</h2>
-        </div>
-        <p className="hidden max-w-xs text-white/60 md:block">Hover a record to pull it out. Click for the details.</p>
-      </div>
-
-      <div
-        ref={track}
-        className="relative flex snap-x snap-mandatory gap-[6vw] overflow-x-auto px-6 pt-2 pb-8 [scrollbar-width:none] md:snap-none md:overflow-visible md:pl-[max(1.5rem,calc((100vw-72rem)/2+1.5rem))] md:pr-[14vw]"
-      >
-        {projects.map((p, i) => (
-          <Record key={p.title} p={p} i={i} onOpen={() => setOpen(i)} />
-        ))}
-      </div>
-
-      <div className="relative mx-auto mt-4 hidden w-full max-w-6xl items-center gap-4 px-6 md:flex">
-        <span className="text-xs text-white/50">A-side</span>
-        <div className="h-1 flex-1 overflow-hidden rounded-full bg-white/10">
-          <div ref={progress} className="h-full origin-left scale-x-0 rounded-full bg-gradient-to-r from-[#b9cbe6] via-[#d3c4ec] to-[#f2c3bd]" />
-        </div>
-        <span className="text-xs text-white/50">B-side</span>
-      </div>
-
-      {open !== null && <LinerNotes p={projects[open]} i={open} onClose={() => setOpen(null)} />}
     </section>
   );
 }

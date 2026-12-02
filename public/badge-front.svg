@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="900" viewBox="0 0 600 900">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4eefa"/><stop offset="1" stop-color="#ffe3ec"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="900" fill="url(#g)"/>
+  <rect x="60" y="120" width="480" height="520" rx="28" fill="#ffffff" opacity=".7"/>
+  <circle cx="300" cy="320" r="92" fill="#d9cde8"/>
+  <path d="M150 600 C170 470 240 430 300 430 C360 430 430 470 450 600 Z" fill="#d9cde8"/>
+  <text x="300" y="700" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="46" font-weight="700" fill="#2a1d3a" letter-spacing="1">EVELYN HUI</text>
+  <text x="300" y="748" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="22" fill="#2a1d3a" opacity=".6" letter-spacing="3">DATA SCIENCE · MONASH MY</text>
+  <text x="300" y="830" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#ff5c8a" letter-spacing="4">YOUR PHOTO GOES HERE</text>
+</svg>

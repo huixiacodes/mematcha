@@ -6,172 +6,110 @@
 export const profile = {
   name: "Evelyn Hui",
   firstName: "Evelyn",
-  lastName: "Hui",
-  title: "Computer Science (Data Science) @ Monash University Malaysia",
-  shortTitle: "CS · Data Science @ Monash Malaysia",
-  tagline: "Turning data into thoughtful products — on the path to AI engineering.",
-  motto: "keep your spirit free",
-  location: "Kuala Lumpur, Malaysia",
-  timezone: "Asia/Kuala_Lumpur",
+  role: "Data Science",
+  school: "Monash University Malaysia",
+  degree: "Bachelor of Computer Science (Data Science)",
+  scholarship: "Maxis Scholar 2023",
   email: "hello@example.com", // TODO: your public email
-  // Optional: use your own landscape photo instead, e.g. put it in /public and set "/hero.jpg"
-  heroImage: "",
+  location: "Kuala Lumpur, Malaysia",
+  coords: "3.139003  101.686855",
+  timezone: "Asia/Kuala_Lumpur",
+  updated: "12.2026",
   resumeUrl: "#", // TODO: link to your CV (e.g. /resume.pdf)
   socials: [
-    { label: "GitHub", href: "https://github.com/" },
-    { label: "LinkedIn", href: "https://www.linkedin.com/" },
+    { label: "GH", name: "GitHub", href: "https://github.com/" },
+    { label: "LN", name: "LinkedIn", href: "https://www.linkedin.com/" },
+    { label: "IG", name: "Instagram", href: "https://www.instagram.com/" },
   ],
 };
 
-export const about = {
-  study: { degree: "Bachelor of Computer Science", major: "Data Science", school: "Monash University Malaysia", status: "Undergraduate" },
-  scholarship: { name: "Maxis Scholar", year: "2023" },
-  focus: ["Machine learning", "LLM applications", "Data visualisation"],
-  matcha: "Iced, oat milk. The unofficial sponsor of every model I've trained.",
-  tennis: "Weekend rallies — still working on that backhand.",
+export const hero = {
+  kicker: "Data Science · Monash University Malaysia",
+  headline: ["Growing data into", "something alive."],
+  mission:
+    "I study Computer Science (Data Science) at Monash University Malaysia as a Maxis Scholar. I'm growing into AI engineering — building models that are useful, honest, and a little bit beautiful.",
 };
 
-export type Tool = { name: string; icon?: string };
+export const about = {
+  bio: "Computer Science (Data Science) student and Maxis Scholar. Turning data into things people can use.",
+  workingOn: [
+    { dot: "#0a0a0a", label: "Machine learning" },
+    { dot: "#ff5c8a", label: "LLM applications" },
+    { dot: "#0a0a0a", label: "Data visualisation" },
+  ],
+  stack: "Python · PyTorch · scikit-learn · SQL · pandas · TypeScript",
+  offline: "Matcha · Tennis · Violin",
+};
 
-// icon = a simple-icons export name (https://simpleicons.org), or leave it out
-export const toolGroups: { title: string; caption: string; tools: Tool[] }[] = [
-  {
-    title: "Data & ML",
-    caption: "Exploring, modelling, explaining.",
-    tools: [
-      { name: "Python", icon: "siPython" },
-      { name: "pandas", icon: "siPandas" },
-      { name: "NumPy", icon: "siNumpy" },
-      { name: "scikit-learn", icon: "siScikitlearn" },
-      { name: "PyTorch", icon: "siPytorch" },
-      { name: "Jupyter", icon: "siJupyter" },
-    ],
-  },
-  {
-    title: "AI engineering",
-    caption: "Shipping models people can use.",
-    tools: [
-      { name: "Hugging Face", icon: "siHuggingface" },
-      { name: "LangChain", icon: "siLangchain" },
-      { name: "FastAPI", icon: "siFastapi" },
-      { name: "Streamlit", icon: "siStreamlit" },
-      { name: "Docker", icon: "siDocker" },
-    ],
-  },
-  {
-    title: "Data stores & viz",
-    caption: "Where the data lives, and how it's shown.",
-    tools: [
-      { name: "SQL", icon: "siPostgresql" },
-      { name: "MySQL", icon: "siMysql" },
-      { name: "R", icon: "siR" },
-      { name: "Plotly", icon: "siPlotly" },
-      { name: "Apache Spark", icon: "siApachespark" },
-    ],
-  },
-  {
-    title: "Build & design",
-    caption: "Front ends and the craft around them.",
-    tools: [
-      { name: "TypeScript", icon: "siTypescript" },
-      { name: "React", icon: "siReact" },
-      { name: "Next.js", icon: "siNextdotjs" },
-      { name: "Git", icon: "siGit" },
-      { name: "Figma", icon: "siFigma" },
-    ],
-  },
-];
+// 3D avatar shown in the About section.
+// By default it's the built-in stylised Evelyn (src/components/avatar/createAvatar.ts):
+// black wavy hair, blue crop top, grey sweats, white sneakers, iced matcha.
+// To use a model file instead (e.g. from Avaturn + Mixamo), put it in /public/models
+// and set url: "/models/you.glb" plus the animation clip name inside it ("Walking").
+export const avatar = {
+  url: "",
+  animation: "Walking",
+};
+
+// Photo on the hanging lanyard badge. Put your photo in /public and update this.
+export const badge = {
+  front: "/badge-front.svg",
+  back: "/badge-back.svg",
+};
 
 export type Project = {
   title: string;
   year: string;
+  tag: string;
   description: string;
-  tags: string[];
+  stack: string[];
   href?: string;
-  repo?: string;
-  // album-cover landscape: [sky, horizon glow, hills]
-  colors: [string, string, string];
-  // the "tracklist" shown in the liner notes — key features / highlights
-  features: string[];
-  // optional screenshot for the cover, e.g. "/projects/one.png"
-  cover?: string;
+  // folder label colour (bguillaume-style folders) + card gradient
+  color: string;
+  gradient: [string, string];
+  // optional screenshot, e.g. "/projects/one.jpg"
+  image?: string;
 };
 
 export const projects: Project[] = [
   {
     title: "Project One",
     year: "2026",
-    description:
-      "A short, punchy description of what this project does, the problem it solves and what you learned building it.",
-    tags: ["Next.js", "TypeScript", "Supabase"],
+    tag: "ML",
+    description: "A short line on what it does, the data behind it, and the result you're proud of.",
+    stack: ["Python", "PyTorch", "FastAPI"],
     href: "#",
-    repo: "#",
-    colors: ["#9fbbd8", "#f3dfc6", "#a3b48f"],
-    features: ["Realtime sync between devices", "Auth + row-level security", "Lighthouse score 98"],
+    color: "#2f6bff",
+    gradient: ["#dfe7ff", "#f4e9ff"],
   },
   {
     title: "Project Two",
     year: "2026",
-    description:
-      "Describe your role, the tech you used and one highlight — a cool feature, a result or a number you're proud of.",
-    tags: ["React", "Three.js", "GSAP"],
+    tag: "LLM",
+    description: "An LLM-powered tool: what problem it solves and how people use it.",
+    stack: ["LangChain", "Next.js", "Postgres"],
     href: "#",
-    repo: "#",
-    colors: ["#b9b0d8", "#f5c8c4", "#8f9fc2"],
-    features: ["Custom GLSL shaders", "Scroll-driven 3D camera", "60fps on mobile"],
+    color: "#ff5c8a",
+    gradient: ["#ffe3ec", "#fff2e6"],
   },
   {
     title: "Project Three",
     year: "2025",
-    description:
-      "Hackathon builds, uni assignments you're proud of, design case studies — anything that shows how you think.",
-    tags: ["Python", "FastAPI", "ML"],
+    tag: "VIZ",
+    description: "A data visualisation or dashboard that made a messy dataset easy to understand.",
+    stack: ["pandas", "Plotly", "Streamlit"],
     href: "#",
-    repo: "#",
-    colors: ["#efc3c6", "#f8e7d3", "#b4c0d8"],
-    features: ["Trained a small classifier", "REST API with FastAPI", "Built in 36 hours"],
+    color: "#8a5cff",
+    gradient: ["#ece4ff", "#e4f3ff"],
   },
   {
     title: "Project Four",
     year: "2025",
-    description:
-      "Keep it to two or three sentences. Visitors skim — let the title, image and tags do most of the talking.",
-    tags: ["Figma", "UI / UX", "Prototyping"],
+    tag: "HACK",
+    description: "A hackathon or uni project — the idea, your role, and what you shipped.",
+    stack: ["TypeScript", "React", "Firebase"],
     href: "#",
-    repo: "#",
-    colors: ["#7f95bd", "#dcc8e2", "#66789f"],
-    features: ["User interviews with 8 students", "Design system in Figma", "Clickable prototype"],
-  },
-];
-
-export type TimelineItem = {
-  period: string;
-  title: string;
-  place: string;
-  description: string;
-  kind: "work" | "education";
-};
-
-export const timeline: TimelineItem[] = [
-  {
-    period: "2024 — Now",
-    title: "Bachelor of Computer Science — Data Science",
-    place: "Monash University Malaysia",
-    description: "Machine learning, statistics and data engineering. Add relevant units, clubs or awards here.",
-    kind: "education",
-  },
-  {
-    period: "2023",
-    title: "Maxis Scholar",
-    place: "Maxis",
-    description: "Awarded the Maxis scholarship. Add a line on what it recognises or what you did with it.",
-    kind: "education",
-  },
-  {
-    period: "20XX",
-    title: "Internship / Project role",
-    place: "Organisation",
-    description: "What you worked on, the stack, and the impact you had.",
-    kind: "work",
+    color: "#1f9d6b",
+    gradient: ["#e2f5ea", "#f2f7df"],
   },
 ];
