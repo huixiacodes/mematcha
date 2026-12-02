@@ -17,11 +17,39 @@ import { HEAD_ITEMS, HEAD_OPEN } from './headItems';
  */
 export default function HeadStage({ active }: { active: boolean }) {
   const root = useRef<HTMLDivElement>(null);
-  const closed = useRef<HTMLImageElement>(null);
+  const closed = useRef<HTMLDivElement>(null);
+  const [look, setLook] = useState<'center' | 'left' | 'right'>('center');
+  const [blink, setBlink] = useState(false);
   const [open, setOpen] = useState(false);
   const [hover, setHover] = useState(false);
   const [topicKey, setTopicKey] = useState<string | null>(null);
   const floats = useRef<gsap.core.Tween[]>([]);
+
+  // eyes follow the cursor (separate drawings), plus a blink every few seconds
+  useEffect(() => {
+    const move = (e: PointerEvent) => {
+      const r = closed.current?.getBoundingClientRect();
+      if (!r) return;
+      const dx = (e.clientX - (r.left + r.width / 2)) / window.innerWidth;
+      // face-left.webp looks toward the viewer's right, face-right.webp toward the viewer's left
+      setLook(dx > 0.08 ? 'left' : dx < -0.08 ? 'right' : 'center');
+    };
+    window.addEventListener('pointermove', move);
+    let t: number;
+    const loop = () => {
+      t = window.setTimeout(() => {
+        setBlink(true);
+        window.setTimeout(() => setBlink(false), 140);
+        loop();
+      }, 2400 + Math.random() * 2600);
+    };
+    loop();
+    return () => {
+      window.removeEventListener('pointermove', move);
+      window.clearTimeout(t);
+    };
+  }, []);
+  const face = hover ? 'hover' : blink ? 'blink' : look;
 
   // lean toward the cursor
   useEffect(() => {
@@ -128,9 +156,19 @@ export default function HeadStage({ active }: { active: boolean }) {
           onClick={() => setOpen(true)}
           onPointerEnter={() => setHover(true)}
           onPointerLeave={() => setHover(false)}
-          className={`absolute left-[14%] top-[34%] w-[72%] origin-bottom cursor-pointer ${open ? 'pointer-events-none' : ''}`}
+          className={`absolute left-[14%] top-[42%] w-[72%] origin-bottom cursor-pointer ${open ? 'pointer-events-none' : ''}`}
         >
-          <img ref={closed} src="/art/head.webp" alt="Evelyn" className="w-full origin-bottom select-none" draggable={false} />
+          <div ref={closed} className="relative aspect-[800/840] w-full origin-bottom">
+            {(['center', 'left', 'right', 'blink', 'hover'] as const).map((f) => (
+              <img
+                key={f}
+                src={`/art/face-${f}.webp`}
+                alt={f === 'center' ? 'Evelyn' : ''}
+                className={`absolute inset-0 h-full w-full select-none ${face === f ? 'visible' : 'invisible'}`}
+                draggable={false}
+              />
+            ))}
+          </div>
         </button>
 
         {/* open head + what's inside */}

@@ -6,6 +6,7 @@ import { useGSAP } from '@gsap/react';
 import { profile } from '@/data/content';
 
 const NAME_COLOR = '#7a3cff'; // purple
+const FRAMES = ['1', '1.5', '2', '2.5', '3', '3.5', '4', '5', '6', '6.5', '7'];
 
 /**
  * Opening sequence (same choreography as the reference):
@@ -26,7 +27,7 @@ export default function Intro({ onDone }: { onDone: () => void }) {
       const girl = root.current!.querySelector<HTMLElement>('.in-girl')!;
       const gw = girl.getBoundingClientRect().width;
 
-      // flip-book of 7 drawn poses, timed to the reference's three phases:
+      // flip-book of 11 drawn poses, timed to the reference's three phases:
       // push (fast) → stall & strain (barely moving) → final burst off-screen
       const frames = gsap.utils.toArray<HTMLImageElement>('.in-frame');
       const show = (n: number) => frames.forEach((f, i) => (f.style.visibility = i === n - 1 ? 'visible' : 'hidden'));
@@ -47,9 +48,10 @@ export default function Intro({ onDone }: { onDone: () => void }) {
 
       // poses on an even beat per phase
       const beats: [number, number][] = [];
-      [1, 2, 3, 4].forEach((n, i) => beats.push([n, T0 + (i * P1) / 4]));
-      [5, 4, 5, 4].forEach((n, i) => beats.push([n, T0 + P1 + (i * P2) / 4]));
-      [6, 7].forEach((n, i) => beats.push([n, T0 + P1 + P2 + (i * P3) / 3]));
+      // frame index into FRAMES: 1 1.5 2 2.5 3 3.5 4 | 5 4 5 4 | 6 6.5 7
+      [1, 2, 3, 4, 5, 6, 7].forEach((n, i) => beats.push([n, T0 + (i * P1) / 7]));
+      [8, 7, 8, 7].forEach((n, i) => beats.push([n, T0 + P1 + (i * P2) / 4]));
+      [9, 10, 11].forEach((n, i) => beats.push([n, T0 + P1 + P2 + (i * P3) / 4]));
       beats.forEach(([n, t]) => tl.call(() => show(n), [], t));
       tl
         .to('.in-white', { yPercent: 100, duration: 0.9, ease: 'power3.inOut' }, T0 + P1 + P2 + P3 + 0.8)
@@ -73,11 +75,11 @@ export default function Intro({ onDone }: { onDone: () => void }) {
       {/* the black panel she pushes away */}
       <div className="in-black absolute inset-0 bg-[#0b0b0b]" />
       {/* Evelyn: her hands sit on the black panel's left edge */}
-      <div className="in-girl absolute bottom-[3vh] right-full aspect-[978/798] h-[70vh]">
+      <div className="in-girl absolute bottom-[3vh] right-full aspect-[1200/948] h-[72vh]">
         <div className="in-frames relative h-full w-full">
-          {[1, 2, 3, 4, 5, 6, 7].map((n) => (
+          {FRAMES.map((n) => (
             // eslint-disable-next-line @next/next/no-img-element
-            <img key={n} src={`/art/push-${n}.webp`} alt="" className="in-frame invisible absolute inset-0 h-full w-full select-none" draggable={false} />
+            <img key={n} src={`/art/run-${n}.webp`} alt="" className="in-frame invisible absolute inset-0 h-full w-full select-none" draggable={false} />
           ))}
         </div>
       </div>
