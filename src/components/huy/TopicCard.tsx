@@ -65,8 +65,9 @@ export default function TopicCard({ topic, fallbackImage, onClose }: { topic: He
       aria-label={t.title}
       className="invisible fixed left-[4vw] top-[12vh] z-[60] w-[min(440px,88vw)] origin-[60%_70%] bg-white p-4 pb-5 opacity-0 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.35)] md:left-[10.5vw] md:top-[12.5vh] md:w-[min(440px,31vw)]"
     >
-      <div className="flex aspect-[4/3] items-center justify-center overflow-hidden bg-[#f7f5f2]">
+      <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden bg-[#f7f5f2]">
         {img && <img src={img} alt="" className={t.image ? 'h-full w-full object-cover' : 'h-[72%] w-auto object-contain'} draggable={false} />}
+        {t.credit && <span className="absolute bottom-1.5 right-2 bg-white/80 px-1.5 py-0.5 text-[10px] text-[#444]">{t.credit}</span>}
       </div>
       <h3 className="font-display mt-6 px-3 text-[clamp(2rem,3.4vw,3rem)] font-medium uppercase leading-none tracking-[-0.01em] text-[#111]">
         {t.title} <span className="text-[0.8em]">{t.emoji}</span>

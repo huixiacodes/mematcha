@@ -43,7 +43,7 @@ export const aboutScreen = {
 // Cards that pop up when you click an object inside your head.
 // key = the item file in /public/art (item-01 = headphones, etc.).
 // TODO: replace the text with your own. Photos live in /public/about (music + building still need one).
-export type HeadTopic = { title: string; emoji: string; image?: string; text: string[]; signature: string };
+export type HeadTopic = { title: string; emoji: string; image?: string; credit?: string; text: string[]; signature: string };
 export const headTopics: Record<string, HeadTopic> = {
   "item-08": {
     title: "Matcha",
@@ -67,6 +67,8 @@ export const headTopics: Record<string, HeadTopic> = {
   },
   "item-01": {
     title: "Music",
+    image: "/about/music.webp",
+    credit: "Olivia Dean — The Art of Loving",
     emoji: "🎧",
     text: [
       "I'm on her head more than her hair ties. Laufey for studying, Olivia Rodrigo for the drive, keshi when it's raining.",
@@ -96,6 +98,8 @@ export const headTopics: Record<string, HeadTopic> = {
   },
   "item-15": {
     title: "Building",
+    image: "/about/building.webp",
+    credit: "Photo: @rora_babymonsters",
     emoji: "💻",
     text: [
       "This is where the magic (and the bugs) happen. Python notebooks, Next.js sites, models training in the background.",
