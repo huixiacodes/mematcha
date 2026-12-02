@@ -63,22 +63,24 @@ export default function TopicCard({ topic, fallbackImage, onClose }: { topic: He
       ref={card}
       role="dialog"
       aria-label={t.title}
-      className="invisible fixed left-[4vw] top-[12vh] z-[60] w-[min(440px,88vw)] origin-[60%_70%] bg-white p-4 pb-5 opacity-0 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.35)] md:left-[10.5vw] md:top-[12.5vh] md:w-[min(440px,31vw)]"
+      title="Click to close"
+      onClick={onClose}
+      data-own-scroll className="invisible fixed cursor-pointer left-[4vw] top-[10vh] z-[60] flex max-h-[84vh] w-[min(440px,88vw)] flex-col origin-[60%_70%] bg-white p-4 pb-5 opacity-0 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.35)] md:left-[10.5vw] md:top-[8vh] md:w-[min(440px,31vw)]"
     >
-      <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden bg-[#f7f5f2]">
+      <div className="relative flex aspect-[4/3] shrink-0 items-center justify-center overflow-hidden bg-[#f7f5f2]">
         {img && <img src={img} alt="" className={t.image ? 'h-full w-full object-cover' : 'h-[72%] w-auto object-contain'} draggable={false} />}
         {t.credit && <span className="absolute bottom-1.5 right-2 bg-white/80 px-1.5 py-0.5 text-[10px] text-[#444]">{t.credit}</span>}
       </div>
-      <h3 className="font-display mt-6 px-3 text-[clamp(2rem,3.4vw,3rem)] font-medium uppercase leading-none tracking-[-0.01em] text-[#111]">
+      <h3 className="font-display mt-6 shrink-0 px-3 text-[clamp(2rem,3.4vw,3rem)] font-medium uppercase leading-none tracking-[-0.01em] text-[#111]">
         {t.title} <span className="text-[0.8em]">{t.emoji}</span>
       </h3>
-      <div className="mt-5 space-y-3 px-3 text-[13px] leading-[1.45] text-[#222]">
+      <div className="mt-5 min-h-0 space-y-3 overflow-y-auto overscroll-contain px-3 text-[13px] leading-[1.45] text-[#222]">
         {t.text.map((p) => (
           <p key={p}>{p}</p>
         ))}
-        <p className="pt-1">{t.signature}</p>
+        {t.signature && <p className="pt-1">{t.signature}</p>}
       </div>
-      <button type="button" onClick={onClose} className="ml-auto mt-4 flex items-center gap-1.5 px-3 text-[13px] text-[#111] hover:opacity-60">
+      <button type="button" onClick={(e) => { e.stopPropagation(); onClose(); }} className="ml-auto mt-4 flex shrink-0 items-center gap-1.5 px-3 text-[13px] text-[#111] hover:opacity-60">
         Close <span className="text-[16px] leading-none">✕</span>
       </button>
     </div>,

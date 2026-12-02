@@ -42,18 +42,20 @@ export const aboutScreen = {
 
 // Cards that pop up when you click an object inside your head.
 // key = the item file in /public/art (item-01 = headphones, etc.).
-// TODO: replace the text with your own. Photos live in /public/about (music + building still need one).
-export type HeadTopic = { title: string; emoji: string; image?: string; credit?: string; text: string[]; signature: string };
+// Text by Evelyn. Photos live in /public/about. (Pilates text is still a placeholder.)
+export type HeadTopic = { title: string; emoji: string; image?: string; credit?: string; text: string[]; signature?: string };
 export const headTopics: Record<string, HeadTopic> = {
   "item-08": {
     title: "Matcha",
-    image: "/about/matcha.webp",
     emoji: "🍵",
+    image: "/about/matcha.webp",
     text: [
-      "Oh, you want to know about her? I'm basically her co-pilot. Iced, oat milk, a little sweet — she orders me before she even opens her laptop.",
-      "Exam week? Me. Debugging at 2am? Me. She says she codes better with me around. I'm not saying I'm the reason her models converge... but I'm not NOT saying it.",
+      "I LOVE MATCHA. And when I say I love matcha, I mean pretty much everything matcha.",
+      "Matcha latte? Yes. Matcha ice cream? Absolutely. Matcha cakes, cookies, desserts? Count me in.",
+      "Whenever I visit a café, the first thing I do is check whether they have matcha on the menu. And if they do, well, you can probably guess what I'm ordering.",
+      "Some people are coffee people. I'm definitely a matcha person.",
     ],
-    signature: "-The iced matcha sweating on her desk",
+    signature: "",
   },
   "item-10": {
     title: "Pilates",
@@ -67,65 +69,73 @@ export const headTopics: Record<string, HeadTopic> = {
   },
   "item-01": {
     title: "Music",
+    emoji: "🎧",
     image: "/about/music.webp",
     credit: "Olivia Dean — The Art of Loving",
-    emoji: "🎧",
     text: [
-      "I'm on her head more than her hair ties. Laufey for studying, Olivia Rodrigo for the drive, keshi when it's raining.",
-      "Spotify Wrapped every year is a little embarrassing for both of us. 24/7 isn't a joke.",
+      "Oh, where do I even start with music? Olivia Dean, Olivia Rodrigo, Laufey, Daniel Caesar, Karri... and honestly, that's just the beginning.",
+      "I listen to all kinds of music, but I especially love songs that make me feel something. You know those songs that you can listen to a hundred times and somehow never get tired of? Yeah, those are my favourites.",
+      "And if I really like a song, there's a very good chance I'll play it on repeat until I find my next obsession. Sorry, not sorry.",
     ],
-    signature: "-The headphones that never get a break",
+    signature: "",
   },
   "item-07": {
-    title: "Photography",
-    image: "/about/photography.webp",
+    title: "Camera",
     emoji: "📷",
+    image: "/about/photography.webp",
     text: [
-      "Cafés, sunsets, perfectly plated pastries — if it looks good, she'll stop and frame it.",
-      "Half her camera roll is food. The other half is screenshots of nice websites. Very balanced.",
+      "If you ever go out with me, just know that I'll probably be taking pictures or recording videos of everything. The food, the view, the streets, the sky, and probably a hundred other random things.",
+      "I just love capturing little moments, even the ones that don't seem particularly special at the time. There's something really nice about looking back at old photos and remembering exactly how that day felt.",
+      "My camera roll? Let's just say it's running out of storage for a reason.",
     ],
-    signature: "-Her camera (and her camera roll)",
+    signature: "",
   },
   "item-17": {
-    title: "Pastry",
-    image: "/about/pastry.webp",
+    title: "Pastries & Caf\u00e9s",
     emoji: "🥐",
+    image: "/about/pastry.webp",
     text: [
-      "She will cross the city for a good croissant. Flaky, buttery, the shatter when you bite — she has standards.",
-      "Her dream side quest? A full pastry map of Kuala Lumpur. She's already started the spreadsheet.",
+      "One thing about me? I love a good café. Especially one with a nice atmosphere, good brunch, and a display full of pastries that make it impossible to choose just one.",
+      "Croissants, cakes, little desserts... honestly, I just love trying them all. Sometimes I'll even save a café on my phone just because I saw a really good-looking pastry in someone's photo.",
+      "And yes, I do take pictures of my food before eating it. The camera eats first, obviously.",
     ],
-    signature: "-A very judged croissant",
+    signature: "",
   },
   "item-15": {
-    title: "Building",
+    title: "My Workspace",
     emoji: "💻",
     image: "/about/building.webp",
     credit: "Dream desk ✨ (one day)",
     text: [
-      "This is where the magic (and the bugs) happen. Python notebooks, Next.js sites, models training quietly in the background.",
-      "Right now it's a laptop, a matcha and too many tabs. But she's manifesting this exact desk — fireplace, flowers and all.",
+      "I spend quite a lot of time on my laptop, but not always for the reasons you'd expect.",
+      "Sometimes I'm working on a project, exploring a random idea, or building something just because I thought it would be cool to try. I actually really enjoy seeing an idea slowly turn into something real, especially when it finally works after hours of figuring things out.",
+      "Other times? I'm on YouTube, watching one video that somehow turns into ten completely unrelated ones.",
+      "Productive? Sometimes. Entertained? Always.",
     ],
-    signature: "-Her laptop, running 37 tabs and dreaming big",
+    signature: "",
   },
   "item-16": {
-    title: "Travel",
-    image: "/about/travel.webp",
+    title: "Travelling",
     emoji: "✈️",
+    image: "/about/travel.webp",
     text: [
-      "Window seat, always. She plans trips around cafés and design shops, then gets lost on purpose.",
-      "Every new city gives her new ideas. She says travel is research. We let her believe that.",
+      "If there's one thing I want to do more of, it's travel. There's just so much of the world I haven't seen yet!",
+      "I love the idea of visiting new cities, walking around unfamiliar streets, trying different food, and seeing how people live in other parts of the world.",
+      "And honestly, one of my favourite things about travelling is imagining what it would be like to actually live in those places.",
+      "My favourite city? Sydney, Australia. There's just something about the city that I really love. The beaches, the cafés, the lifestyle, and the whole atmosphere. I could genuinely see myself living there someday.",
+      "For now, I'll just keep adding places to my travel wishlist and pretending my bank account agrees with my plans. :)",
     ],
-    signature: "-Her boarding pass collection",
+    signature: "",
   },
   "item-02": {
     title: "Books",
-    image: "/about/books.webp",
     emoji: "📚",
+    image: "/about/books.webp",
     text: [
-      "Design books, ML papers, and the occasional novel she swears she'll finish this month.",
-      "She highlights everything. Every. Thing.",
+      "I love reading, especially when I find a book that's so good I don't want to put it down. There's just something about getting lost in a story and forgetting about everything else for a while.",
+      "Sometimes I read because I want to learn something new, and sometimes I just want to know what happens next. The problem is, I keep finding more books I want to read before I've even finished the ones I already have. My reading list is definitely growing faster than I can keep up with.",
     ],
-    signature: "-The stack on her bedside table",
+    signature: "",
   },
 };
 

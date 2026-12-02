@@ -65,6 +65,7 @@ export default function Experience() {
     };
     const onWheel = (e: WheelEvent) => {
       if (panel) return;
+      if ((e.target as Element | null)?.closest?.('[data-own-scroll]')) return; // let story cards scroll
       e.preventDefault();
       if (view === 'about') {
         if (e.deltaY > 30) showWork();
