@@ -42,11 +42,12 @@ export const aboutScreen = {
 
 // Cards that pop up when you click an object inside your head.
 // key = the item file in /public/art (item-01 = headphones, etc.).
-// TODO: replace the text with your own, and set image: "/about/matcha.jpg" (put photos in /public/about).
+// TODO: replace the text with your own. Photos live in /public/about (music + building still need one).
 export type HeadTopic = { title: string; emoji: string; image?: string; text: string[]; signature: string };
 export const headTopics: Record<string, HeadTopic> = {
   "item-08": {
     title: "Matcha",
+    image: "/about/matcha.webp",
     emoji: "🍵",
     text: [
       "Oh, you want to know about her? I'm basically her co-pilot. Iced, oat milk, a little sweet — she orders me before she even opens her laptop.",
@@ -56,6 +57,7 @@ export const headTopics: Record<string, HeadTopic> = {
   },
   "item-10": {
     title: "Pilates",
+    image: "/about/pilates.webp",
     emoji: "🧘‍♀️",
     text: [
       "Reformer days are our days. She walks in calm, leaves shaking, and somehow books the next class on the way out.",
@@ -74,6 +76,7 @@ export const headTopics: Record<string, HeadTopic> = {
   },
   "item-07": {
     title: "Photography",
+    image: "/about/photography.webp",
     emoji: "📷",
     text: [
       "Cafés, sunsets, perfectly plated pastries — if it looks good, she'll stop and frame it.",
@@ -83,6 +86,7 @@ export const headTopics: Record<string, HeadTopic> = {
   },
   "item-17": {
     title: "Pastry",
+    image: "/about/pastry.webp",
     emoji: "🥐",
     text: [
       "She will cross the city for a good croissant. Flaky, buttery, the shatter when you bite — she has standards.",
@@ -101,6 +105,7 @@ export const headTopics: Record<string, HeadTopic> = {
   },
   "item-16": {
     title: "Travel",
+    image: "/about/travel.webp",
     emoji: "✈️",
     text: [
       "Window seat, always. She plans trips around cafés and design shops, then gets lost on purpose.",
@@ -110,6 +115,7 @@ export const headTopics: Record<string, HeadTopic> = {
   },
   "item-02": {
     title: "Books",
+    image: "/about/books.webp",
     emoji: "📚",
     text: [
       "Design books, ML papers, and the occasional novel she swears she'll finish this month.",
