@@ -17,6 +17,8 @@ export const profile = {
   // Only use songs you have the rights to (royalty-free or your own recordings).
   // e.g. { title: "Morning Matcha", src: "/music/morning-matcha.mp3" }
   playlist: [] as { title: string; src: string }[],
+  // Spotify playlist shown when Audio is switched On (used instead of the mp3 playlist)
+  spotify: "https://open.spotify.com/playlist/6LPaYRLcyeCeZvPqN3e5p3",
   links: [
     { label: "LinkedIn", href: "https://www.linkedin.com/in/huixia-ooi" },
     { label: "GitHub", href: "https://github.com/huixiacodes" },

@@ -50,7 +50,11 @@ export default function Experience() {
     a.play().catch(() => {});
     setTrack(i);
   };
+  const spotifyEmbed = profile.spotify
+    ? profile.spotify.replace('open.spotify.com/', 'open.spotify.com/embed/').split('?')[0] + '?utm_source=generator&theme=0'
+    : '';
   const toggleAudio = () => {
+    if (spotifyEmbed) return setAudioOn((v) => !v);
     if (audioOn) audio.current?.pause();
     else if (tracks.length) {
       if (audio.current?.src) audio.current.play().catch(() => {});
@@ -186,7 +190,20 @@ export default function Experience() {
             <span>—</span>
           )}
         </button>
-        {audioOn && tracks.length > 0 && (
+        {audioOn && spotifyEmbed && (
+          <div className="absolute left-0 top-7 w-[320px] overflow-hidden rounded-[12px] shadow-[0_18px_40px_-16px_rgba(0,0,0,0.35)]">
+            <iframe
+              title="Evelyn's Spotify playlist"
+              src={spotifyEmbed}
+              width="100%"
+              height="152"
+              loading="lazy"
+              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+              className="block border-0"
+            />
+          </div>
+        )}
+        {audioOn && !spotifyEmbed && tracks.length > 0 && (
           <span className="flex max-w-[150px] items-center gap-1.5 text-[#666]">
             <span className="truncate">{tracks[track].title}</span>
             {tracks.length > 1 && (
