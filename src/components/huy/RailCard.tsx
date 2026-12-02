@@ -52,19 +52,23 @@ export default function RailCard() {
       <div ref={box} className="relative h-full w-full [transform-style:preserve-3d]">
         {/* front face — logo */}
         <div
-          className="absolute inset-y-0 left-0 flex gap-1.5 bg-[#ececec] [backface-visibility:hidden]"
+          className="absolute inset-y-0 left-0 bg-[#ececec] [backface-visibility:hidden]"
           style={{ width: LOGO_W, transform: `translateZ(${CARD_W / 2}px)` }}
         >
-          <p className="text-[26px] font-semibold leading-none tracking-[-0.03em] [writing-mode:vertical-rl] rotate-180">
-            {profile.short}
-            <sup className="text-[11px]">©</sup>
-          </p>
-          <div className="flex gap-1 text-[10px] leading-none [writing-mode:vertical-rl] rotate-180">
-            <span>copyright 2026</span>
-            <span className="opacity-70">
-              {profile.city.toLowerCase()}, {profile.country}
-            </span>
-            <span className="mt-auto opacity-70">{profile.dial}</span>
+          {/* reads bottom → top: heavy wordmark, then "copyright" (top-aligned),
+              then city (top) and dial code (bottom) — same structure as the reference */}
+          <div className="flex h-full rotate-180 flex-col gap-[3px] [writing-mode:vertical-rl]">
+            <p className="flex items-start whitespace-nowrap text-[29px] font-extrabold leading-[0.82] tracking-[-0.045em]">
+              {profile.short}
+              <span className="ml-[2px] mt-[-1px] text-[15px] font-bold leading-none tracking-normal">©</span>
+            </p>
+            <p className="text-end text-[10.5px] leading-none tracking-[-0.01em]">copyright 2026</p>
+            <p className="flex justify-between text-[10.5px] leading-none tracking-[-0.01em]">
+              <span>{profile.dial}</span>
+              <span>
+                {profile.city.toLowerCase()}, {profile.country}
+              </span>
+            </p>
           </div>
         </div>
 
