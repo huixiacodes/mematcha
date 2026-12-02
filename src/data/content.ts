@@ -68,7 +68,7 @@ export const headTopics: Record<string, HeadTopic> = {
       "Who knew exercising could actually be fun? :)",
     ],
     signature: "",
-  },,
+  },
   "item-01": {
     title: "Music",
     emoji: "🎧",
