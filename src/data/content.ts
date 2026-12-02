@@ -107,7 +107,6 @@ export const headTopics: Record<string, HeadTopic> = {
     title: "My Workspace",
     emoji: "💻",
     image: "/about/building.webp",
-    credit: "Dream desk ✨ (one day)",
     text: [
       "I spend quite a lot of time on my laptop, but not always for the reasons you'd expect.",
       "Sometimes I'm working on a project, exploring a random idea, or building something just because I thought it would be cool to try. I actually really enjoy seeing an idea slowly turn into something real, especially when it finally works after hours of figuring things out.",
