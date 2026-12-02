@@ -37,17 +37,29 @@ export default function Experience() {
     if (to === 'work') showWork();
     else setView('about');
   };
-  // audio toggle (plays profile.audio if set)
+  // audio: a small playlist (shuffled start, auto-advances, "next" button)
+  const tracks = profile.playlist;
   const [audioOn, setAudioOn] = useState(false);
+  const [track, setTrack] = useState(0);
   const audio = useRef<HTMLAudioElement | null>(null);
+  const play = (i: number) => {
+    if (!tracks.length) return;
+    const a = (audio.current ??= Object.assign(new Audio(), { volume: 0.6 }));
+    a.onended = () => play((i + 1) % tracks.length);
+    a.src = tracks[i].src;
+    a.play().catch(() => {});
+    setTrack(i);
+  };
   const toggleAudio = () => {
-    if (profile.audio) {
-      audio.current ??= Object.assign(new Audio(profile.audio), { loop: true, volume: 0.6 });
-      if (audioOn) audio.current.pause();
-      else audio.current.play().catch(() => {});
+    if (audioOn) audio.current?.pause();
+    else if (tracks.length) {
+      if (audio.current?.src) audio.current.play().catch(() => {});
+      else play(Math.floor(Math.random() * tracks.length));
     }
     setAudioOn((v) => !v);
   };
+  const nextTrack = () => tracks.length && play((track + 1) % tracks.length);
+  useEffect(() => () => audio.current?.pause(), []);
   const idle = useRef<number | undefined>(undefined);
 
   // the ribbon spins in from the last project down to 01 when the intro ends
@@ -160,19 +172,31 @@ export default function Experience() {
       </nav>
 
       {/* ── top line ───────────────────────────────────────────── */}
-      <button type="button" onClick={toggleAudio} className="absolute left-[39%] top-5 z-30 hidden items-center gap-1.5 text-[12px] md:flex">
-        <span className="text-[#666]">Audio</span>
-        <span className="font-medium">{audioOn ? 'On' : 'Off'}</span>
-        {audioOn ? (
-          <span className="flex h-3 items-end gap-[2px]">
-            {[0, 1, 2].map((i) => (
-              <span key={i} className="eq w-[2px] bg-[#111]" style={{ animationDelay: `${i * 0.15}s` }} />
-            ))}
+      <div className="absolute left-[39%] top-5 z-30 hidden items-center gap-1.5 text-[12px] md:flex">
+        <button type="button" onClick={toggleAudio} className="flex items-center gap-1.5">
+          <span className="text-[#666]">Audio</span>
+          <span className="font-medium">{audioOn ? 'On' : 'Off'}</span>
+          {audioOn ? (
+            <span className="flex h-3 items-end gap-[2px]">
+              {[0, 1, 2].map((i) => (
+                <span key={i} className="eq w-[2px] bg-[#111]" style={{ animationDelay: `${i * 0.15}s` }} />
+              ))}
+            </span>
+          ) : (
+            <span>—</span>
+          )}
+        </button>
+        {audioOn && tracks.length > 0 && (
+          <span className="flex max-w-[150px] items-center gap-1.5 text-[#666]">
+            <span className="truncate">{tracks[track].title}</span>
+            {tracks.length > 1 && (
+              <button type="button" onClick={nextTrack} aria-label="Next song" className="text-[#111] hover:opacity-60">
+                ›
+              </button>
+            )}
           </span>
-        ) : (
-          <span>—</span>
         )}
-      </button>
+      </div>
       <div className="absolute left-1/2 top-5 z-30 hidden text-[12px] leading-tight md:block">
         <p>Working globally</p>
         <p className="opacity-70">

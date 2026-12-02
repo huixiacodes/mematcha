@@ -13,8 +13,10 @@ export const profile = {
   timezone: "Asia/Kuala_Lumpur",
   photo: "/portrait.jpg",
   showreel: { label: "'26 showreel", href: "" }, // TODO: link to your showreel video
-  // song for the "Audio" toggle — put an mp3 in /public (e.g. "/song.mp3") and set it here
-  audio: "",
+  // Playlist for the "Audio" toggle. Put mp3s in /public/music and list them here.
+  // Only use songs you have the rights to (royalty-free or your own recordings).
+  // e.g. { title: "Morning Matcha", src: "/music/morning-matcha.mp3" }
+  playlist: [] as { title: string; src: string }[],
   links: [
     { label: "LinkedIn", href: "https://www.linkedin.com/in/huixia-ooi" },
     { label: "GitHub", href: "https://github.com/huixiacodes" },
