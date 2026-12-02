@@ -42,7 +42,7 @@ export const aboutScreen = {
 
 // Cards that pop up when you click an object inside your head.
 // key = the item file in /public/art (item-01 = headphones, etc.).
-// Text by Evelyn. Photos live in /public/about. (Pilates text is still a placeholder.)
+// Text by Evelyn. Photos live in /public/about.
 export type HeadTopic = { title: string; emoji: string; image?: string; credit?: string; text: string[]; signature?: string };
 export const headTopics: Record<string, HeadTopic> = {
   "item-08": {
@@ -59,14 +59,16 @@ export const headTopics: Record<string, HeadTopic> = {
   },
   "item-10": {
     title: "Pilates",
+    emoji: "🧘🏻‍♀️",
     image: "/about/pilates.webp",
-    emoji: "🧘‍♀️",
     text: [
-      "Reformer days are our days. She walks in calm, leaves shaking, and somehow books the next class on the way out.",
-      "She says it's where she switches her brain off. I've seen her count every rep in perfect sets of ten though, so... not entirely off.",
+      "I've recently been enjoying Pilates and tennis, which is funny because I never thought I'd be the kind of person who looks forward to exercising.",
+      "Pilates is my way of slowing things down a little, although some of those movements are definitely not as relaxing as they look. Tennis, on the other hand, is a whole different story. Half the time I'm just trying to make sure the ball actually goes where I want it to.",
+      "I'm definitely no professional at either, but I love having something to look forward to outside of my usual routine. Plus, it's a pretty good excuse to get away from my laptop for a while.",
+      "Who knew exercising could actually be fun? :)",
     ],
-    signature: "-Her pilates mat, rolled up by the door",
-  },
+    signature: "",
+  },,
   "item-01": {
     title: "Music",
     emoji: "🎧",
