@@ -1,17 +1,23 @@
-import Hero from '@/components/site/Hero';
-import About from '@/components/site/About';
-import Work from '@/components/site/Work';
-import Experiments from '@/components/site/Experiments';
-import Contact from '@/components/site/Contact';
+import SmoothScroll from '@/components/SmoothScroll';
+import Header from '@/components/Header';
+import BottomNav from '@/components/BottomNav';
+import Hero from '@/components/Hero';
+import About from '@/components/About';
+import Works from '@/components/Works';
+import Contact from '@/components/Contact';
 
 export default function Home() {
   return (
-    <main>
-      <Hero />
-      <About />
-      <Work />
-      <Experiments />
-      <Contact />
-    </main>
+    <>
+      <SmoothScroll />
+      <Header />
+      <main>
+        <Hero />
+        <About />
+        <Works />
+        <Contact />
+      </main>
+      <BottomNav />
+    </>
   );
 }

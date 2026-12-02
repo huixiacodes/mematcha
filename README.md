@@ -1,6 +1,6 @@
 # mematcha — Evelyn Hui's portfolio
 
-A quiet, workbench-style portfolio built with **Next.js 16**, **Tailwind CSS 4**, **GSAP** and **React Three Fiber**.
+Built with **Next.js 16**, **Tailwind CSS 4**, **GSAP**, **Lenis**, and the **Staggered Menu**, **Gooey Nav** and **Scroll Stack** components from [React Bits](https://reactbits.dev).
 
 ## Run it
 
@@ -9,24 +9,21 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000.
+Open http://localhost:3000. Run `npm install` again after every `git pull`, because packages sometimes change.
 
 ## Sections
 
-- **Hero**: grid-paper background, the oval portrait (your photo, or the 3D avatar sipping matcha), large grey tool names gliding behind it, a short bio, and four stats with line icons
-- **/about**: the statement plus a hardware-style control panel. Its four dials can be dragged (AI · Product Design · Data Science · Product Strategy). Below them are a wave graph of focus areas and tool tiles.
-- **Work**: a numbered project index, then case studies with text on the left and an image card on the right
-- **/experiments**: a grid board with draggable polaroids
-- **/new_project**: drag the pill slider to reveal your email
+- **Hero**: a "Creative Tech / Builder" headline with your cut-out photo layered in front. The letters rise in on load, and the two lines slide apart as you scroll.
+- **About** (deep navy panel that slides over the hero): the Maxis Scholar line, "I build with creativity.", a rounded **PLAY REEL** block that grows as you scroll, and a statement whose words light up one by one.
+- **Recent works**: Scroll Stack cards that pin and stack.
+- **Contact**: "Let's work / together" with your round photo, and your email.
+- **Navigation**: Staggered Menu (top right), a light-blue Contact button, and the Gooey Nav pill at the bottom.
 
-## Make it yours
-
-Everything is in **`src/data/content.ts`**:
+## Make it yours: `src/data/content.ts`
 
 | What | Field |
 | --- | --- |
-| Photo in the oval (instead of the 3D avatar) | `profile.portrait = "/portrait.jpg"` (put the file in `/public`) |
-| LinkedIn / GitHub links | `profile.links` |
-| Projects (title, years, text, link, image) | `projects` |
-| Polaroid photos | `experiments.polaroids` |
-| Tool icons | `about.tools` / `about.building` ([simpleicons.org](https://simpleicons.org) names; add new ones to `ICONS` in `About.tsx`) |
+| Showreel video | put `reel.mp4` in `/public` and set `about.reel = "/reel.mp4"` |
+| Projects | `works`; set `image: "/works/x.jpg"` for screenshots |
+| LinkedIn / GitHub | `profile.links` |
+| Colours | `src/app/globals.css`: `--color-plum` (panels), `--color-lilac-300` (light-blue accent) |

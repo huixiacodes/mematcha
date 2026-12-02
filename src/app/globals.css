@@ -1,57 +1,52 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-grotesk), "Space Grotesk", system-ui, sans-serif;
-  --color-paper: #f2f2f2;
-  --color-ink: #1c1c1c;
-  --color-mute: #8a8a8a;
-  --color-line: #dcdcdc;
+  --font-sans: var(--font-tight), "Inter Tight", system-ui, sans-serif;
+  /* original palette: off-white, near-black, deep green-black panels; accent = light blue */
+  --color-paper: #fafafa;
+  --color-ink: #121212;
+  --color-plum: #0f1b2d; /* dark panels — deep navy (original theme used #17231d green-black) */
+  --color-lilac-300: #9fd4ff; /* light-blue accent (buttons, highlights) */
+  --color-violet: #6cbcff; /* accent hover */
 }
 
 html {
-  background: #f2f2f2;
-  scroll-behavior: smooth;
+  background: #fafafa;
 }
 
 body {
-  background: #f2f2f2;
-  color: #1c1c1c;
-  font-family: var(--font-grotesk), "Space Grotesk", system-ui, sans-serif;
+  background: #fafafa;
+  color: #121212;
+  font-family: var(--font-tight), "Inter Tight", system-ui, sans-serif;
+  letter-spacing: -0.02em;
   -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
-  background: #d9f2e4;
+  background: #9fd4ff;
+  color: #121212;
 }
 
-/* faint blueprint grid */
-.grid-paper {
-  background-color: #ececec;
-  background-image:
-    linear-gradient(rgba(0, 0, 0, 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 0, 0, 0.045) 1px, transparent 1px);
-  background-size: 12px 12px;
-}
-.grid-board {
-  background-color: #e8e8e8;
-  background-image:
-    linear-gradient(rgba(0, 0, 0, 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 0, 0, 0.06) 1px, transparent 1px),
-    linear-gradient(rgba(0, 0, 0, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
-  background-size: 150px 150px, 150px 150px, 15px 15px, 15px 15px;
-}
+/* Lenis */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
 
-.marquee {
-  display: flex;
-  width: max-content;
-  animation: marquee var(--marquee-duration, 60s) linear infinite;
+/* soft moving aurora used as the reel placeholder */
+.aurora {
+  background:
+    radial-gradient(40% 60% at 20% 30%, rgba(40, 90, 170, 0.9), transparent 60%),
+    radial-gradient(35% 50% at 80% 60%, rgba(159, 212, 255, 0.6), transparent 60%),
+    radial-gradient(50% 60% at 50% 100%, rgba(0, 120, 220, 0.65), transparent 60%),
+    #070d18;
+  background-size: 160% 160%;
+  animation: aurora 14s ease-in-out infinite alternate;
 }
-@keyframes marquee {
-  to { transform: translateX(-50%); }
+@keyframes aurora {
+  0% { background-position: 0% 0%, 100% 50%, 50% 100%; }
+  100% { background-position: 60% 40%, 20% 30%, 40% 0%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .marquee { animation: none; }
+  .aurora { animation: none; }
 }
