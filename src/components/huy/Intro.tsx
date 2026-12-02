@@ -56,7 +56,15 @@ export default function Intro({ onDone }: { onDone: () => void }) {
       tl
         .to('.in-white', { yPercent: 100, duration: 0.9, ease: 'power3.inOut' }, T0 + P1 + P2 + P3 + 0.8)
         .to('.in-name', { yPercent: -30, opacity: 0, duration: 0.6, ease: 'power2.in' }, '<');
-      Promise.all(frames.map((f) => (f.decode ? f.decode().catch(() => {}) : Promise.resolve()))).then(() => tl.play());
+      // only start if this setup is still the live one (React dev mode mounts twice)
+      let alive = true;
+      Promise.all(frames.map((f) => (f.decode ? f.decode().catch(() => {}) : Promise.resolve()))).then(() => {
+        if (alive) tl.play();
+      });
+      return () => {
+        alive = false;
+        tl.kill();
+      };
     },
     { scope: root }
   );
