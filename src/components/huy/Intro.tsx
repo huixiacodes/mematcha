@@ -26,21 +26,26 @@ export default function Intro({ onDone }: { onDone: () => void }) {
       const girl = root.current!.querySelector<HTMLElement>('.in-girl')!;
       const gw = girl.getBoundingClientRect().width;
 
-      // walking bob, runs for as long as she is on screen
-      const steps = gsap.to('.in-girl-img', { y: -9, rotate: -1.5, duration: 0.26, ease: 'sine.inOut', yoyo: true, repeat: -1, paused: true });
+      // she stays planted on the panel (no walking bob): her body pivots around her hands,
+      // starting upright, sinking into a deep lunge while straining, then easing back up
+      gsap.set('.in-girl-img', { transformOrigin: '96% 12%', rotate: -9 });
+      const strain = gsap.to('.in-girl-img', { x: 1.5, duration: 0.06, ease: 'none', yoyo: true, repeat: -1, paused: true });
 
       const tl = gsap.timeline({ onComplete: onDone });
-      // she starts just off-screen with her hands on the black panel's edge and
-      // pushes it away; she and the edge travel together, revealing the white behind
       tl.set('.in-black', { x: 0 })
         .set(girl, { x: 0 })
-        .call(() => steps.play(), [], 0.6)
-        .to('.in-black', { x: vw, duration: 3.2, ease: 'power1.inOut' }, 0.6)
-        .to(girl, { x: vw, duration: 3.2, ease: 'power1.inOut' }, 0.6)
-        // keep walking off-screen
-        .to(girl, { x: vw + gw + 40, duration: 0.55, ease: 'power1.in' }, '>-0.05')
-        .call(() => steps.pause(), [], '>')
-        // hold on the name, then the white page slides away downward
+        // slide in already pushing, lean into it
+        .to('.in-girl-img', { rotate: 0, duration: 0.6, ease: 'power2.out' }, 0.5)
+        .call(() => strain.play(), [], 0.8)
+        // the big push: panel + girl travel together, she sinks into a deep lunge
+        .to('.in-black', { x: vw * 0.82, duration: 2.4, ease: 'power1.inOut' }, 0.7)
+        .to(girl, { x: vw * 0.82, duration: 2.4, ease: 'power1.inOut' }, 0.7)
+        .to('.in-girl-img', { rotate: 7, duration: 1.1, ease: 'sine.inOut' }, 0.9)
+        .to('.in-girl-img', { rotate: 2, duration: 1.0, ease: 'sine.inOut' }, 2.0)
+        // last shove: straighten up and push the panel (and herself) off-screen
+        .to('.in-girl-img', { rotate: -8, duration: 0.4, ease: 'power2.out' }, 3.1)
+        .to(['.in-black', girl], { x: vw + gw + 60, duration: 0.7, ease: 'power2.in' }, 3.25)
+        .call(() => strain.pause(), [], '>')
         .to('.in-white', { yPercent: 100, duration: 0.9, ease: 'power3.inOut' }, '>0.9')
         .to('.in-name', { yPercent: -30, opacity: 0, duration: 0.6, ease: 'power2.in' }, '<');
     },
