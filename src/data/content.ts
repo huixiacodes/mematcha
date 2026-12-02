@@ -16,7 +16,7 @@ export const profile = {
   ],
   // Optional photo for the oval portrait (e.g. "/portrait.jpg").
   // Leave empty to show the 3D avatar instead.
-  portrait: "",
+  portrait: "/portrait.jpg",
 };
 
 export const hero = {
