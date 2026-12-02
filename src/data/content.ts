@@ -26,12 +26,42 @@ export const profile = {
   ],
 };
 
+// EXPERIENCE panel (menu → EXPERIENCE)
+export const experience = {
+  timeline: [
+    {
+      when: "Nov 2025 – Feb 2026",
+      title: "Digital Assets Intern",
+      org: "Maxis · Kuala Lumpur",
+      text: "Worked on Maxis Enterprise digital platforms, including websites, eCommerce and self-service portals. Tested MIA, the GenAI chatbot in Maxis Business Hub, and supported website improvements, SEO and platform analytics to enhance the digital customer experience.",
+    },
+    {
+      when: "Graduating 2026", // TODO: e.g. "2023 – 2026"
+      title: "Bachelor of Computer Science (Data Science)",
+      org: "Monash University Malaysia",
+      text: "",
+    },
+  ],
+  awards: [
+    { when: "", title: "Top 1 in cohort", org: "FIT3181 Deep Learning competition · Monash" }, // TODO: add the year
+    { when: "2023", title: "Maxis Scholar", org: "Maxis" },
+  ],
+  // keep it honest: only list what you've actually used
+  skills: [
+    { group: "Data & AI", items: ["Python", "SQL", "Machine Learning", "Deep Learning", "NLP / Transformers (BERT)", "Data Visualisation"] },
+    { group: "Build", items: ["Next.js", "React", "TypeScript", "Web Design"] },
+    { group: "Digital", items: ["SEO", "Web Analytics", "GenAI Chatbot Testing", "Product Design"] },
+  ],
+  cv: "", // TODO: put your CV PDF in /public (e.g. /evelyn-hui-cv.pdf) and set it here
+};
+
 // the About screen shown right after the intro
 export const aboutScreen = {
   year: ["20", "04"], // the big numbers behind your head
   bubble: "Ever wondered what's brewing inside my head?",
   facts: [
     "Maxis Scholar 2023",
+    "Digital Assets Intern @ Maxis",
     "Computer Science (Data Science) @ Monash University Malaysia",
     "Matcha addict",
     "Pilates on weekends",

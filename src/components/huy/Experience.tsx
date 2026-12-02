@@ -4,7 +4,7 @@
 import dynamic from 'next/dynamic';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
-import { profile, projects } from '@/data/content';
+import { experience, profile, projects } from '@/data/content';
 import { scroll } from './scroll';
 import Clock from './Clock';
 import Intro from './Intro';
@@ -13,7 +13,7 @@ import RailCard from './RailCard';
 
 const Ribbon = dynamic(() => import('./Ribbon'), { ssr: false });
 
-type Panel = 'contact' | null;
+type Panel = 'contact' | 'experience' | null;
 type View = 'about' | 'work';
 const pad = (v: number) => String(v).padStart(2, '0');
 
@@ -38,8 +38,8 @@ export default function Experience() {
       scroll.target = 0; // the ribbon spins in to 01 the first time
     }
   }, []);
-  const navigate = (to: 'work' | 'about' | 'contact') => {
-    if (to === 'contact') return setPanel('contact');
+  const navigate = (to: 'work' | 'about' | 'experience' | 'contact') => {
+    if (to === 'contact' || to === 'experience') return setPanel(to);
     setPanel(null);
     if (to === 'work') showWork();
     else setView('about');
@@ -176,10 +176,11 @@ export default function Experience() {
             [
               'work',
               'about',
+              'experience',
               'contact',
             ] as const
           ).map((label) => {
-            const on = panel ? label === 'contact' : label === view;
+            const on = panel ? label === panel : label === view;
             return (
               <li key={label}>
                 <button type="button" onClick={() => navigate(label)} className="group flex items-center gap-3 uppercase">
@@ -334,6 +335,7 @@ export default function Experience() {
       {/* mobile menu */}
       <div className="absolute right-5 top-14 z-30 flex gap-4 text-[13px] font-medium uppercase md:hidden">
         <button type="button" onClick={() => (view === 'about' ? showWork() : setView('about'))}>{view === 'about' ? 'Work' : 'About'}</button>
+        <button type="button" onClick={() => setPanel('experience')}>Experience</button>
         <button type="button" onClick={() => setPanel('contact')}>Contact</button>
       </div>
 
@@ -351,6 +353,59 @@ export default function Experience() {
           <button type="button" onClick={() => setPanel(null)} className="self-end text-[12px] uppercase tracking-[0.1em] text-[#999] hover:text-white">
             Close ✕
           </button>
+          {panel === 'experience' && (
+            <div data-own-scroll className="-mr-4 min-h-0 flex-1 overflow-y-auto overscroll-contain pr-4">
+              <p className="text-[12px] uppercase text-[#999]">Experience</p>
+              <h2 className="mt-4 text-[clamp(2.6rem,5vw,4.4rem)] font-medium uppercase leading-[0.9] tracking-[-0.04em]">What I&apos;ve been up to</h2>
+
+              <ol className="mt-10 border-t border-white/15">
+                {experience.timeline.map((e) => (
+                  <li key={e.title} className="grid gap-x-8 gap-y-1 border-b border-white/15 py-5 md:grid-cols-[150px_1fr]">
+                    <span className="text-[12px] uppercase text-[#999]">{e.when}</span>
+                    <div>
+                      <p className="text-[19px] font-medium leading-tight">{e.title}</p>
+                      <p className="mt-1 text-[13px] text-[#b99cff]">{e.org}</p>
+                      {e.text && <p className="mt-3 max-w-[460px] text-[13px] leading-relaxed text-[#bbb]">{e.text}</p>}
+                    </div>
+                  </li>
+                ))}
+              </ol>
+
+              <p className="mt-10 text-[12px] uppercase text-[#999]">Awards</p>
+              <ul className="mt-3 border-t border-white/15">
+                {experience.awards.map((a) => (
+                  <li key={a.title} className="grid gap-x-8 border-b border-white/15 py-4 md:grid-cols-[150px_1fr]">
+                    <span className="text-[12px] uppercase text-[#999]">{a.when}</span>
+                    <p className="text-[15px]">
+                      <span className="font-medium">{a.title}</span> <span className="text-[#999]">· {a.org}</span>
+                    </p>
+                  </li>
+                ))}
+              </ul>
+
+              <p className="mt-10 text-[12px] uppercase text-[#999]">Skills</p>
+              <div className="mt-3 space-y-4">
+                {experience.skills.map((g) => (
+                  <div key={g.group} className="grid gap-x-8 gap-y-2 md:grid-cols-[150px_1fr]">
+                    <span className="pt-1 text-[12px] uppercase text-[#999]">{g.group}</span>
+                    <ul className="flex flex-wrap gap-2">
+                      {g.items.map((it) => (
+                        <li key={it} className="rounded-full border border-white/20 px-3 py-1 text-[12px]">
+                          {it}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+
+              {experience.cv && (
+                <a href={experience.cv} target="_blank" rel="noreferrer" className="mt-10 inline-block rounded-full bg-[#ececec] px-5 py-2.5 text-[13px] font-medium text-[#111] hover:bg-[#b99cff]">
+                  Download CV ↓
+                </a>
+              )}
+            </div>
+          )}
           {panel === 'contact' && (
             <div>
               <p className="text-[12px] uppercase text-[#999]">Contact</p>
