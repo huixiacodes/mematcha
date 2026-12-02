@@ -51,7 +51,6 @@ export const experience = {
     { group: "Build", items: ["Next.js", "React", "TypeScript", "Web Design"] },
     { group: "Digital", items: ["SEO", "Web Analytics", "GenAI Chatbot Testing", "Product Design"] },
   ],
-  cv: "", // TODO: put your CV PDF in /public (e.g. /evelyn-hui-cv.pdf) and set it here
 };
 
 // the About screen shown right after the intro

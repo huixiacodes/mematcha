@@ -396,11 +396,6 @@ export default function Experience() {
                 ))}
               </div>
 
-              {experience.cv && (
-                <a href={experience.cv} target="_blank" rel="noreferrer" className="mt-10 inline-block rounded-full bg-[#ececec] px-5 py-2.5 text-[13px] font-medium text-[#111] hover:bg-[#b99cff]">
-                  Download CV ↓
-                </a>
-              )}
             </div>
           )}
           {panel === 'contact' && (
