@@ -9,6 +9,7 @@ import { scroll } from './scroll';
 import Clock from './Clock';
 import Intro from './Intro';
 import AboutScreen from './AboutScreen';
+import RailCard from './RailCard';
 
 const Ribbon = dynamic(() => import('./Ribbon'), { ssr: false });
 
@@ -130,22 +131,8 @@ export default function Experience() {
     <main className="fixed inset-0 overflow-hidden bg-[#ececec] text-[#111]">
       <Ribbon projects={projects} onActive={setActive} />
 
-      {/* ── left rail: vertical logo + photo ───────────────────── */}
-      <div className="absolute left-4 top-5 z-30 flex gap-2 md:left-5">
-        <p className="text-[26px] font-semibold leading-none tracking-[-0.03em] [writing-mode:vertical-rl] rotate-180">
-          {profile.short}
-          <sup className="text-[11px]">©</sup>
-        </p>
-        <div className="flex gap-1 text-[10px] leading-none [writing-mode:vertical-rl] rotate-180">
-          <span>copyright 2026</span>
-          <span className="opacity-70">
-            {profile.city.toLowerCase()}, {profile.country}
-          </span>
-          <span className="mt-auto opacity-70">{profile.dial}</span>
-        </div>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={profile.photo} alt={profile.name} className="ml-1 hidden h-[118px] w-[86px] border border-[#111] object-cover object-[50%_28%] grayscale transition duration-500 hover:grayscale-0 sm:block" />
-      </div>
+      {/* ── left rail: vertical logo + sketched card (turns while scrolling) */}
+      <RailCard />
 
       {/* ── menu ───────────────────────────────────────────────── */}
       <nav className="absolute left-[200px] top-5 z-30 hidden md:block">
